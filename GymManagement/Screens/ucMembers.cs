@@ -1,22 +1,33 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Windows.Forms;
 using GymManagement.Controls;
 using GymManagement.Helpers;
+using GymManagement.Models;
+using GymManagement.Models.Enum;
+using GymManagement.Repositories;
+using GymManagement.Services;
 using GymManagement.Styling;
 
 namespace GymManagement.Screens;
 
 public partial class ucMembers : UserControl
 {
-    private DataTable _membersTable = new();
+    private IMemberService? _memberService;
+    private int? _selectedMemberId;
 
     public ucMembers()
     {
         InitializeComponent();
         DoubleBuffered = true;
         ApplyTheme();
+
+        if (!DesignMode && LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        {
+            _memberService = new MemberService(new MemberRepository());
+            cmbGender.DataSource = Enum.GetValues(typeof(Gender));
+        }
 
         dgvMembers.SelectionChanged += DgvMembers_SelectionChanged;
         txtSearch.TextChanged += txtSearch_TextChanged;
@@ -25,6 +36,11 @@ public partial class ucMembers : UserControl
         btnDelete.Click += btnDelete_Click;
         btnClear.Click += btnClear_Click;
         Load += ucMembers_Load;
+    }
+
+    public void Init(IMemberService service)
+    {
+        _memberService = service ?? throw new ArgumentNullException(nameof(service));
     }
 
     private void ApplyTheme()
@@ -67,54 +83,190 @@ public partial class ucMembers : UserControl
         input.Leave += (_, _) => box.BorderColor = AppTheme.Colors.BorderStrong;
     }
 
+    private void LoadMembers(string? search = null)
+    {
+        if (_memberService == null) return;
+
+        try
+        {
+            List<Member> members = _memberService.GetAll(search);
+            dgvMembers.DataSource = members;
+            ConfigureGridColumns();
+            lblCount.Text = $"Showing {members.Count} members • Click a row to populate the editor";
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageBox.Show(ex.Message, "Members", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Database error: {ex.Message}", "Load Members", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void ConfigureGridColumns()
+    {
+        HideColumn(nameof(Member.Email));
+        HideColumn(nameof(Member.Address));
+        HideColumn(nameof(Member.JoinDate));
+        HideColumn(nameof(Member.IsActive));
+        HideColumn(nameof(Member.Subscriptions));
+        HideColumn(nameof(Member.Attendances));
+
+        RenameColumn(nameof(Member.MemberID), "ID");
+        RenameColumn(nameof(Member.FullName), "Full Name");
+        RenameColumn(nameof(Member.BirthDate), "Birth Date");
+    }
+
+    private void HideColumn(string name)
+    {
+        if (dgvMembers.Columns.Contains(name))
+            dgvMembers.Columns[name].Visible = false;
+    }
+
+    private void RenameColumn(string name, string header)
+    {
+        if (dgvMembers.Columns.Contains(name))
+            dgvMembers.Columns[name].HeaderText = header;
+    }
+
+    private Gender GetSelectedGender() =>
+        cmbGender.SelectedItem is Gender g ? g : Gender.Male;
+
     private void DgvMembers_SelectionChanged(object? sender, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
-        if (dgvMembers.CurrentRow == null || dgvMembers.CurrentRow.Index < 0) return;
-        if (!dgvMembers.Columns.Contains("ID")) return;
-        var row = dgvMembers.CurrentRow;
-        lblSelectedId.Text = $"Selected: {row.Cells["ID"].Value}";
-        txtFullName.Text = row.Cells["Full Name"].Value?.ToString() ?? string.Empty;
-        txtPhone.Text = row.Cells["Phone"].Value?.ToString() ?? string.Empty;
-        cmbGender.SelectedItem = row.Cells["Gender"].Value?.ToString() ?? "Male";
-        txtEmail.Text = row.Cells["Email"].Value?.ToString() ?? string.Empty;
-        txtAddress.Text = row.Cells["Address"].Value?.ToString() ?? string.Empty;
-        if (DateTime.TryParse(row.Cells["Birth Date"].Value?.ToString(), out var dob))
-        {
-            dtpBirthDate.Value = dob;
-        }
+        if (dgvMembers.CurrentRow?.DataBoundItem is not Member m) return;
+
+        _selectedMemberId = m.MemberID;
+        lblSelectedId.Text = $"Selected: MEM-{m.MemberID}";
+        txtFullName.Text = m.FullName;
+        txtPhone.Text = m.Phone;
+        cmbGender.SelectedItem = m.Gender;
+        txtEmail.Text = m.Email ?? string.Empty;
+        txtAddress.Text = m.Address ?? string.Empty;
+        dtpBirthDate.Value = m.BirthDate >= dtpBirthDate.MinDate ? m.BirthDate : DateTime.Today.AddYears(-20);
     }
 
     private void ucMembers_Load(object? s, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
-        /* TODO [Owner: أسامة ممدوح] [Task: T07] - Load members with sp_GetAllMembers. */
+        LoadMembers();
     }
 
-    private void btnAdd_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T07] - Validate and call sp_AddMember. */ }
-    private void btnUpdate_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T07] - Validate and call sp_UpdateMember. */ }
-    private void btnDelete_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T07] - Confirm and call sp_DeleteMember for soft delete. */ }
+    private void btnAdd_Click(object? s, EventArgs e)
+    {
+        if (_memberService == null) return;
+
+        try
+        {
+            int newId = _memberService.Add(
+                txtFullName.Text,
+                txtPhone.Text,
+                GetSelectedGender(),
+                txtEmail.Text,
+                dtpBirthDate.Value,
+                txtAddress.Text);
+
+            LoadMembers(txtSearch.Text);
+            ClearEditor();
+            MessageBox.Show($"Member added successfully (ID: {newId}).", "Members", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageBox.Show(ex.Message, "Add Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Unexpected error: {ex.Message}", "Add Member", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void btnUpdate_Click(object? s, EventArgs e)
+    {
+        if (_memberService == null) return;
+        if (!_selectedMemberId.HasValue)
+        {
+            MessageBox.Show("Please select a member to update.", "Update Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        try
+        {
+            _memberService.Update(
+                _selectedMemberId.Value,
+                txtFullName.Text,
+                txtPhone.Text,
+                GetSelectedGender(),
+                txtEmail.Text,
+                dtpBirthDate.Value,
+                txtAddress.Text);
+
+            LoadMembers(txtSearch.Text);
+            MessageBox.Show("Member updated successfully.", "Members", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageBox.Show(ex.Message, "Update Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Unexpected error: {ex.Message}", "Update Member", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void btnDelete_Click(object? s, EventArgs e)
+    {
+        if (_memberService == null) return;
+        if (!_selectedMemberId.HasValue)
+        {
+            MessageBox.Show("Please select a member to delete.", "Delete Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (MessageBox.Show("Are you sure you want to delete this member?", "Confirm Delete",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            return;
+
+        try
+        {
+            _memberService.Delete(_selectedMemberId.Value);
+            LoadMembers(txtSearch.Text);
+            ClearEditor();
+        }
+        catch (InvalidOperationException ex)
+        {
+            MessageBox.Show(ex.Message, "Delete Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show($"Unexpected error: {ex.Message}", "Delete Member", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
 
     private void btnClear_Click(object? s, EventArgs e)
     {
-        /* TODO [Owner: أسامة ممدوح] [Task: T07] - Clear fields. */
+        ClearEditor();
+    }
+
+    private void ClearEditor()
+    {
+        _selectedMemberId = null;
         lblSelectedId.Text = "New Member";
         txtFullName.Clear();
         txtPhone.Clear();
         txtEmail.Clear();
         txtAddress.Clear();
-        cmbGender.SelectedIndex = 0;
+        if (cmbGender.Items.Count > 0) cmbGender.SelectedIndex = 0;
         dtpBirthDate.Value = DateTime.Today.AddYears(-20);
         dgvMembers.ClearSelection();
     }
 
     private void txtSearch_TextChanged(object? s, EventArgs e)
     {
-        /* TODO [Owner: أسامة ممدوح] [Task: T07] - Call sp_SearchMembers with txtSearch. */
-        if (_membersTable.Columns.Count == 0) return;
-        string q = txtSearch.Text.Trim().Replace("'", "''");
-        _membersTable.DefaultView.RowFilter = string.IsNullOrEmpty(q)
-            ? string.Empty
-            : $"[Full Name] LIKE '%{q}%' OR [Phone] LIKE '%{q}%' OR [Email] LIKE '%{q}%' OR [ID] LIKE '%{q}%'";
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        LoadMembers(txtSearch.Text);
     }
+
+ 
 }

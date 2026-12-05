@@ -281,7 +281,6 @@ partial class ucPayments
         numAmount.Name = "numAmount";
         numAmount.Size = new Size(291, 19);
         numAmount.TabIndex = 0;
-        numAmount.Value = new decimal(new int[] { 0, 0, 0, 0 });
         // 
         // lblAmount
         // 
@@ -323,7 +322,6 @@ partial class ucPayments
         cmbSubscription.Dock = DockStyle.Fill;
         cmbSubscription.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbSubscription.FlatStyle = FlatStyle.Flat;
-        // cmbSubscription items populated at runtime
         cmbSubscription.Location = new Point(8, 4);
         cmbSubscription.Name = "cmbSubscription";
         cmbSubscription.Size = new Size(299, 23);

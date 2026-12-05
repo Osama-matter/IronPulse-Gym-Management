@@ -205,7 +205,6 @@ partial class ucMembers
         lblCount.Name = "lblCount";
         lblCount.Size = new Size(549, 24);
         lblCount.TabIndex = 1;
-        lblCount.Text = "";
         lblCount.TextAlign = ContentAlignment.BottomLeft;
         // 
         // searchHeader
@@ -632,6 +631,7 @@ partial class ucMembers
         btnAdd.Size = new Size(189, 38);
         btnAdd.TabIndex = 0;
         btnAdd.Text = "Add";
+     
         // 
         // btnUpdate
         // 
@@ -691,9 +691,8 @@ partial class ucMembers
         lblSelectedId.ForeColor = Color.FromArgb(91, 95, 98);
         lblSelectedId.Location = new Point(0, 22);
         lblSelectedId.Name = "lblSelectedId";
-        lblSelectedId.Size = new Size(114, 15);
+        lblSelectedId.Size = new Size(0, 15);
         lblSelectedId.TabIndex = 0;
-        lblSelectedId.Text = "";
         // 
         // lblFormTitle
         // 
