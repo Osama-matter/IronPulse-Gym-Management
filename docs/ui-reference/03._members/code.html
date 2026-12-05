@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members — IronPulse Gym Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-navy': '#1F2A44',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-hover': '#25304A',
+        'dark-navy-active': '#3B4662',
+        'accent-orange': '#FF7A1A',
+        'on-accent-orange': '#0F1B34',
+        'accent-orange-hover': '#EB6B01',
+        'accent-orange-tint': '#FFEDE5',
+        'light-gray-bg': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'on-surface-muted': '#5B5F62',
+        'surface-subtle': '#EFF1F5',
+        'outline': '#E0E3E6',
+        'outline-strong': '#C4C7CA',
+        'primary': '#1F2A44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3B4662',
+        'primary-tint': '#EEF0FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'warning': '#9C4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-gray-bg text-on-surface font-body">
+  <div class="min-h-[1024px] w-full flex bg-light-gray-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (pnlSidebar) -->
+    <aside class="w-56 shrink-0 min-h-[1024px] bg-dark-navy text-on-dark-navy flex flex-col justify-between border-r border-dark-navy-active" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="px-gutter-lg py-gutter-lg flex items-center gap-gutter-md border-b border-dark-navy-active">
+          <div class="w-9 h-9 rounded bg-accent-orange text-on-accent-orange flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">fitness_center</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-md text-on-dark-navy" data-design-text-token="headline-md">IronPulse</span>
+            <span class="font-mono text-mono-sm text-primary-tint" data-design-text-token="mono-sm">pnlSidebar</span>
+          </div>
+        </div>
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../02-dashboard/Dashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="body-md">Dashboard</span>
+          </a>
+          <a href="../03-members/Members.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange font-label text-label-md">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span data-design-text-token="label-md">Members</span>
+          </a>
+          <a href="../04-plans/Plans.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">card_membership</span>
+            <span data-design-text-token="body-md">Plans</span>
+          </a>
+          <a href="../05-subscriptions/Subscriptions.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+            <span data-design-text-token="body-md">Subscriptions</span>
+          </a>
+          <a href="../06-payments/Payments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            <span data-design-text-token="body-md">Payments</span>
+          </a>
+          <a href="../07-trainers/Trainers.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">sports_gymnastics</span>
+            <span data-design-text-token="body-md">Trainers</span>
+          </a>
+          <a href="../08-classes/Classes.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+            <span data-design-text-token="body-md">Classes</span>
+          </a>
+          <a href="../09-attendance/Attendance.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="body-md">Attendance</span>
+          </a>
+          <a href="../10-equipment/Equipment.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">exercise</span>
+            <span data-design-text-token="body-md">Equipment</span>
+          </a>
+          <a href="../11-reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-md">Reports</span>
+          </a>
+        </nav>
+      </div>
+      <div class="p-gutter-sm border-t border-dark-navy-active">
+        <a href="../01-login/Login.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-14 bg-surface border-b border-outline px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Members</h1>
+          <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">frmMembers</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex flex-col items-end">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Gym Manager</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">EV</div>
+        </div>
+      </header>
+
+      <!-- CRUD Split Workspace -->
+      <main class="flex-1 p-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Search + DataGridView (7 cols) -->
+        <section class="lg:col-span-7 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs flex-1 min-w-60">
+              <span class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search Members</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtSearch</span>
+              </span>
+              <span class="relative flex items-center">
+                <span class="material-symbols-outlined text-body-md text-on-surface-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" placeholder="Search by name, phone, email, or ID..." class="w-full rounded border border-outline-strong bg-surface pl-9 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+              </span>
+            </label>
+            <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">dgvMembers</span>
+          </div>
+
+          <!-- COMPONENT: table-interactive -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface border border-outline rounded overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-navy text-on-dark-navy">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">ID</span></th>
+                  <th scope="col" aria-sort="ascending" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Full Name</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Phone</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Gender</span></th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Birth Date</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr aria-selected="true" class="bg-primary-tint">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1042</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Jordan Alvarez</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 234-8910</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Male</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">1994-05-14</span></td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1043</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Priya Nair</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 391-4420</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Female</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">1997-11-02</span></td>
+                </tr>
+                <tr class="bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1044</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Marcus Chen</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 812-0093</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Male</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">1989-02-23</span></td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1045</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Sofia Morales</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 604-7712</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Female</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">1996-08-19</span></td>
+                </tr>
+                <tr class="bg-surface-subtle">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1046</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Devon Brooks</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 745-3189</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Male</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">1992-01-30</span></td>
+                </tr>
+                <tr class="bg-surface">
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1047</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Hannah Lindqvist</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">(555) 920-6631</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Female</span></td>
+                  <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2001-07-08</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Showing 6 of 482 members • Click a row to populate the editor</p>
+        </section>
+
+        <!-- Right: Member Input Panel (5 cols) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <div>
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Member Details</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Selected: MEM-1042</p>
+            </div>
+            <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">grpMemberForm</span>
+          </header>
+
+          <form class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtFullName</span>
+              </span>
+              <input type="text" value="Jordan Alvarez" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Phone</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtPhone</span>
+                </span>
+                <input type="tel" value="(555) 234-8910" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Gender</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">cmbGender</span>
+                </span>
+                <select class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+                  <option selected>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtEmail</span>
+                </span>
+                <input type="email" value="jordan.alvarez@mail.com" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Birth Date</span>
+                  <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">dtpBirthDate</span>
+                </span>
+                <input type="date" value="1994-05-14" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Address</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtAddress</span>
+              </span>
+              <textarea rows="2" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">418 Oakridge Ave, Apt 4B, Austin, TX 78704</textarea>
+            </label>
+          </form>
+
+          <footer class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline">
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Add</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">btnAdd</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Update</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">btnUpdate</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-danger text-on-danger font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Delete</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">btnDelete</span>
+            </button>
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface border border-outline-strong text-on-surface hover:bg-surface-subtle font-label text-label-md cursor-pointer">
+              <span data-design-text-token="label-md">Clear</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">btnClear</span>
+            </button>
+          </footer>
+        </article>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

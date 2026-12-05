@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — IronPulse Gym Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-navy': '#1F2A44',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-hover': '#25304A',
+        'dark-navy-active': '#3B4662',
+        'accent-orange': '#FF7A1A',
+        'on-accent-orange': '#0F1B34',
+        'accent-orange-hover': '#EB6B01',
+        'accent-orange-tint': '#FFEDE5',
+        'light-gray-bg': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'on-surface-muted': '#5B5F62',
+        'surface-subtle': '#EFF1F5',
+        'outline': '#E0E3E6',
+        'outline-strong': '#C4C7CA',
+        'primary': '#1F2A44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3B4662',
+        'primary-tint': '#EEF0FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'warning': '#9C4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-gray-bg text-on-surface font-body">
+  <div class="min-h-[1024px] w-full flex bg-light-gray-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar (pnlSidebar) -->
+    <aside class="w-56 shrink-0 min-h-[1024px] bg-dark-navy text-on-dark-navy flex flex-col justify-between border-r border-dark-navy-active" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand Logo -->
+        <div class="px-gutter-lg py-gutter-lg flex items-center gap-gutter-md border-b border-dark-navy-active">
+          <div class="w-9 h-9 rounded bg-accent-orange text-on-accent-orange flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">fitness_center</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-md text-on-dark-navy" data-design-text-token="headline-md">IronPulse</span>
+            <span class="font-mono text-mono-sm text-primary-tint" data-design-text-token="mono-sm">pnlSidebar</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main navigation" class="p-gutter-sm flex flex-col gap-gutter-xs">
+          <a href="../02-dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-accent-orange text-on-accent-orange font-label text-label-md">
+            <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-md">Dashboard</span>
+          </a>
+          <a href="../03-members/Members.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <span data-design-text-token="body-md">Members</span>
+          </a>
+          <a href="../04-plans/Plans.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">card_membership</span>
+            <span data-design-text-token="body-md">Plans</span>
+          </a>
+          <a href="../05-subscriptions/Subscriptions.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+            <span data-design-text-token="body-md">Subscriptions</span>
+          </a>
+          <a href="../06-payments/Payments.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">payments</span>
+            <span data-design-text-token="body-md">Payments</span>
+          </a>
+          <a href="../07-trainers/Trainers.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">sports_gymnastics</span>
+            <span data-design-text-token="body-md">Trainers</span>
+          </a>
+          <a href="../08-classes/Classes.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">event_note</span>
+            <span data-design-text-token="body-md">Classes</span>
+          </a>
+          <a href="../09-attendance/Attendance.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">how_to_reg</span>
+            <span data-design-text-token="body-md">Attendance</span>
+          </a>
+          <a href="../10-equipment/Equipment.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">exercise</span>
+            <span data-design-text-token="body-md">Equipment</span>
+          </a>
+          <a href="../11-reports/Reports.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="body-md">Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout Pinned Bottom -->
+      <div class="p-gutter-sm border-t border-dark-navy-active">
+        <a href="../01-login/Login.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-dark-navy hover:bg-dark-navy-hover font-body text-body-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span data-design-text-token="body-md">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell (pnlMain) -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (pnlTopBar) -->
+      <header class="h-14 bg-surface border-b border-outline px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dashboard</h1>
+          <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">frmDashboard</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex flex-col items-end">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Elena Vance</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Gym Manager</span>
+          </div>
+          <div class="w-9 h-9 rounded-full bg-dark-navy text-on-dark-navy flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">EV</div>
+        </div>
+      </header>
+
+      <!-- Workspace Content -->
+      <main class="flex-1 p-page-margin flex flex-col gap-gutter-xl">
+        <!-- 4 KPI Stat Cards -->
+        <section aria-label="Key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">lblTotalMembers</span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Total Members</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">482</p>
+              <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-sm py-0.5 rounded-full" data-design-text-token="label-sm">+18 this mo</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">lblActiveSubs</span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Active Subscriptions</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">419</p>
+              <span class="font-label text-label-sm bg-warning-container text-on-warning-container px-gutter-sm py-0.5 rounded-full" data-design-text-token="label-sm">14 expiring</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">lblMonthlyRev</span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Monthly Revenue</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">$24,860</p>
+              <span class="font-label text-label-sm bg-success-container text-on-success-container px-gutter-sm py-0.5 rounded-full" data-design-text-token="label-sm">+12.4%</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-md p-gutter-lg h-full flex flex-col justify-between gap-gutter-sm">
+            <header class="flex flex-col items-start gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">lblTodayCheckIns</span>
+              <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Today&#39;s Check-Ins</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p class="font-display text-display-lg text-on-surface tabular-nums" data-design-text-token="display-lg">128</p>
+              <span class="font-label text-label-sm bg-primary-tint text-primary px-gutter-sm py-0.5 rounded-full" data-design-text-token="label-sm">42 in gym</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Split: Expiring Subscriptions Table + Monthly Revenue Bar Chart -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Expiring Subscriptions Table (7 cols) -->
+          <div class="lg:col-span-7 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Expiring Subscriptions (Next 7 Days)</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Members due for renewal this week</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">dgvExpiringSubs</span>
+            </header>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-surface border border-outline rounded overflow-hidden">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-dark-navy text-on-dark-navy">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Member ID</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Full Name</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Plan</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Expires</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md"><span data-design-text-token="label-md">Status</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1043</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Priya Nair</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Monthly Basic</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2026-12-05</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">1 day left</span></td>
+                  </tr>
+                  <tr class="bg-surface-subtle">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1045</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Sofia Morales</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Quarterly Fit</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2026-12-07</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">3 days left</span></td>
+                  </tr>
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1046</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Devon Brooks</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">VIP Personal</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2026-12-09</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">5 days left</span></td>
+                  </tr>
+                  <tr class="bg-surface-subtle">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1047</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Hannah Lindqvist</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Student Pass</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2026-12-10</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">6 days left</span></td>
+                  </tr>
+                  <tr class="bg-surface">
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">MEM-1044</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Marcus Chen</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-body text-body-md"><span data-design-text-token="body-md">Annual Pro</span></td>
+                    <td class="px-gutter-md py-gutter-sm font-mono text-mono-md tabular-nums"><span data-design-text-token="mono-md">2026-12-11</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">7 days left</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Monthly Revenue Bar Chart (5 cols) -->
+          <div class="lg:col-span-5 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Monthly Revenue (2026)</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Last 6 months in USD</p>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">chtMonthlyRevenue</span>
+            </header>
+
+            <!-- WinForms Chart Control Representation -->
+            <div class="flex-1 flex items-end justify-between gap-gutter-md pt-gutter-lg pb-gutter-sm border-b border-outline min-h-48">
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">$18.2k</span>
+                <div class="w-full bg-dark-navy rounded-t h-28"></div>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Jul</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">$19.5k</span>
+                <div class="w-full bg-dark-navy rounded-t h-32"></div>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Aug</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">$21.1k</span>
+                <div class="w-full bg-dark-navy rounded-t h-36"></div>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Sep</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">$20.4k</span>
+                <div class="w-full bg-dark-navy rounded-t h-34"></div>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Oct</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">$22.1k</span>
+                <div class="w-full bg-dark-navy rounded-t h-40"></div>
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Nov</span>
+              </div>
+              <div class="flex-1 flex flex-col items-center gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">$24.9k</span>
+                <div class="w-full bg-accent-orange rounded-t h-44"></div>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Dec</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Peak month: December ($24,860.00)</span>
+              <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">+36.8% vs Jul</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

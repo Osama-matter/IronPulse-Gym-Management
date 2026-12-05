@@ -1,0 +1,685 @@
+#nullable enable
+namespace GymManagement.Screens;
+
+partial class ucTrainers
+{
+    private System.ComponentModel.IContainer? components = null;
+
+    private System.Windows.Forms.TableLayoutPanel splitTable = null!;
+    private GymManagement.Controls.RoundedCard leftCard = null!;
+    private System.Windows.Forms.Panel searchHeader = null!;
+    private System.Windows.Forms.Label lblSearch = null!;
+    private GymManagement.Controls.RoundedCard searchBox = null!;
+    private System.Windows.Forms.PictureBox picSearch = null!;
+    private GymManagement.Controls.RoundedCard gridHost = null!;
+    private GymManagement.Controls.RoundedCard rightCard = null!;
+    private System.Windows.Forms.Panel formHeader = null!;
+    private System.Windows.Forms.Label lblFormTitle = null!;
+    private System.Windows.Forms.Label lblSelectedId = null!;
+    private System.Windows.Forms.Panel formHeaderDivider = null!;
+    private System.Windows.Forms.Panel fieldsPanel = null!;
+    private System.Windows.Forms.Panel pFullName = null!;
+    private System.Windows.Forms.Label lblFullName = null!;
+    private GymManagement.Controls.RoundedCard boxFullName = null!;
+    private System.Windows.Forms.TableLayoutPanel rowPhoneRate = null!;
+    private System.Windows.Forms.Panel pPhone = null!;
+    private System.Windows.Forms.Label lblPhone = null!;
+    private GymManagement.Controls.RoundedCard boxPhone = null!;
+    private System.Windows.Forms.Panel pRate = null!;
+    private System.Windows.Forms.Label lblRate = null!;
+    private GymManagement.Controls.RoundedCard boxRate = null!;
+    private System.Windows.Forms.Panel pEmail = null!;
+    private System.Windows.Forms.Label lblEmail = null!;
+    private GymManagement.Controls.RoundedCard boxEmail = null!;
+    private System.Windows.Forms.Panel pSpecialty = null!;
+    private System.Windows.Forms.Label lblSpecialty = null!;
+    private GymManagement.Controls.RoundedCard boxSpecialty = null!;
+    private System.Windows.Forms.TableLayoutPanel footerTable = null!;
+
+    public System.Windows.Forms.TextBox txtSearch = null!;
+    public System.Windows.Forms.DataGridView dgvTrainers = null!;
+    public System.Windows.Forms.Panel grpTrainerForm = null!;
+    public System.Windows.Forms.TextBox txtFullName = null!;
+    public System.Windows.Forms.TextBox txtPhone = null!;
+    public System.Windows.Forms.NumericUpDown numHourlyRate = null!;
+    public System.Windows.Forms.TextBox txtEmail = null!;
+    public System.Windows.Forms.ComboBox cmbSpecialty = null!;
+    public System.Windows.Forms.CheckBox chkAvailable = null!;
+    public GymManagement.Controls.PrimaryButton btnAdd = null!;
+    public GymManagement.Controls.SecondaryButton btnUpdate = null!;
+    public GymManagement.Controls.DangerButton btnDelete = null!;
+    public GymManagement.Controls.SecondaryButton btnClear = null!;
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing && (components != null))
+        {
+            components.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void InitializeComponent()
+    {
+        splitTable = new TableLayoutPanel();
+        leftCard = new GymManagement.Controls.RoundedCard();
+        gridHost = new GymManagement.Controls.RoundedCard();
+        dgvTrainers = new DataGridView();
+        searchHeader = new Panel();
+        searchBox = new GymManagement.Controls.RoundedCard();
+        txtSearch = new TextBox();
+        picSearch = new PictureBox();
+        lblSearch = new Label();
+        rightCard = new GymManagement.Controls.RoundedCard();
+        grpTrainerForm = new Panel();
+        fieldsPanel = new Panel();
+        chkAvailable = new CheckBox();
+        pSpecialty = new Panel();
+        boxSpecialty = new GymManagement.Controls.RoundedCard();
+        cmbSpecialty = new ComboBox();
+        lblSpecialty = new Label();
+        pEmail = new Panel();
+        boxEmail = new GymManagement.Controls.RoundedCard();
+        txtEmail = new TextBox();
+        lblEmail = new Label();
+        rowPhoneRate = new TableLayoutPanel();
+        pPhone = new Panel();
+        boxPhone = new GymManagement.Controls.RoundedCard();
+        txtPhone = new TextBox();
+        lblPhone = new Label();
+        pRate = new Panel();
+        boxRate = new GymManagement.Controls.RoundedCard();
+        numHourlyRate = new NumericUpDown();
+        lblRate = new Label();
+        pFullName = new Panel();
+        boxFullName = new GymManagement.Controls.RoundedCard();
+        txtFullName = new TextBox();
+        lblFullName = new Label();
+        footerTable = new TableLayoutPanel();
+        btnAdd = new GymManagement.Controls.PrimaryButton();
+        btnUpdate = new GymManagement.Controls.SecondaryButton();
+        btnDelete = new GymManagement.Controls.DangerButton();
+        btnClear = new GymManagement.Controls.SecondaryButton();
+        formHeader = new Panel();
+        lblSelectedId = new Label();
+        lblFormTitle = new Label();
+        formHeaderDivider = new Panel();
+        splitTable.SuspendLayout();
+        leftCard.SuspendLayout();
+        gridHost.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvTrainers).BeginInit();
+        searchHeader.SuspendLayout();
+        searchBox.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)picSearch).BeginInit();
+        rightCard.SuspendLayout();
+        grpTrainerForm.SuspendLayout();
+        fieldsPanel.SuspendLayout();
+        pSpecialty.SuspendLayout();
+        boxSpecialty.SuspendLayout();
+        pEmail.SuspendLayout();
+        boxEmail.SuspendLayout();
+        rowPhoneRate.SuspendLayout();
+        pPhone.SuspendLayout();
+        boxPhone.SuspendLayout();
+        pRate.SuspendLayout();
+        boxRate.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)numHourlyRate).BeginInit();
+        pFullName.SuspendLayout();
+        boxFullName.SuspendLayout();
+        footerTable.SuspendLayout();
+        formHeader.SuspendLayout();
+        SuspendLayout();
+        // 
+        // splitTable
+        // 
+        splitTable.BackColor = Color.FromArgb(244, 246, 250);
+        splitTable.ColumnCount = 2;
+        splitTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
+        splitTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42F));
+        splitTable.Controls.Add(leftCard, 0, 0);
+        splitTable.Controls.Add(rightCard, 1, 0);
+        splitTable.Dock = DockStyle.Fill;
+        splitTable.Location = new Point(0, 0);
+        splitTable.Name = "splitTable";
+        splitTable.RowCount = 1;
+        splitTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        splitTable.Size = new Size(1016, 704);
+        splitTable.TabIndex = 0;
+        // 
+        // leftCard
+        // 
+        leftCard.BackColor = Color.Transparent;
+        leftCard.BorderColor = Color.FromArgb(224, 227, 230);
+        leftCard.CardBackColor = Color.FromArgb(255, 255, 255);
+        leftCard.Controls.Add(gridHost);
+        leftCard.Controls.Add(searchHeader);
+        leftCard.CornerRadius = 12;
+        leftCard.Dock = DockStyle.Fill;
+        leftCard.Location = new Point(0, 0);
+        leftCard.Margin = new Padding(0, 0, 8, 0);
+        leftCard.Name = "leftCard";
+        leftCard.Padding = new Padding(16);
+        leftCard.Size = new Size(581, 704);
+        leftCard.TabIndex = 0;
+        // 
+        // gridHost
+        // 
+        gridHost.BackColor = Color.Transparent;
+        gridHost.BorderColor = Color.FromArgb(224, 227, 230);
+        gridHost.CardBackColor = Color.FromArgb(255, 255, 255);
+        gridHost.Controls.Add(dgvTrainers);
+        gridHost.CornerRadius = 8;
+        gridHost.Dock = DockStyle.Fill;
+        gridHost.Location = new Point(16, 84);
+        gridHost.Name = "gridHost";
+        gridHost.Padding = new Padding(1);
+        gridHost.Size = new Size(549, 604);
+        gridHost.TabIndex = 0;
+        // 
+        // dgvTrainers
+        // 
+        dgvTrainers.Dock = DockStyle.Fill;
+        dgvTrainers.Location = new Point(1, 1);
+        dgvTrainers.Name = "dgvTrainers";
+        dgvTrainers.Size = new Size(547, 602);
+        dgvTrainers.TabIndex = 0;
+        // 
+        // searchHeader
+        // 
+        searchHeader.Controls.Add(searchBox);
+        searchHeader.Controls.Add(lblSearch);
+        searchHeader.Dock = DockStyle.Top;
+        searchHeader.Location = new Point(16, 16);
+        searchHeader.Name = "searchHeader";
+        searchHeader.Padding = new Padding(0, 0, 0, 12);
+        searchHeader.Size = new Size(549, 68);
+        searchHeader.TabIndex = 1;
+        // 
+        // searchBox
+        // 
+        searchBox.BackColor = Color.Transparent;
+        searchBox.BorderColor = Color.FromArgb(196, 199, 202);
+        searchBox.CardBackColor = Color.White;
+        searchBox.Controls.Add(txtSearch);
+        searchBox.Controls.Add(picSearch);
+        searchBox.CornerRadius = 8;
+        searchBox.Dock = DockStyle.Fill;
+        searchBox.Location = new Point(0, 20);
+        searchBox.Name = "searchBox";
+        searchBox.Padding = new Padding(8, 6, 12, 6);
+        searchBox.Size = new Size(549, 36);
+        searchBox.TabIndex = 0;
+        // 
+        // txtSearch
+        // 
+        txtSearch.BackColor = Color.White;
+        txtSearch.BorderStyle = BorderStyle.None;
+        txtSearch.Dock = DockStyle.Fill;
+        txtSearch.Location = new Point(32, 6);
+        txtSearch.Name = "txtSearch";
+        txtSearch.PlaceholderText = "Search by trainer name or specialty...";
+        txtSearch.Size = new Size(505, 16);
+        txtSearch.TabIndex = 0;
+        // 
+        // picSearch
+        // 
+        picSearch.Dock = DockStyle.Left;
+        picSearch.Location = new Point(8, 6);
+        picSearch.Name = "picSearch";
+        picSearch.Size = new Size(24, 24);
+        picSearch.SizeMode = PictureBoxSizeMode.CenterImage;
+        picSearch.TabIndex = 1;
+        picSearch.TabStop = false;
+        // 
+        // lblSearch
+        // 
+        lblSearch.Dock = DockStyle.Top;
+        lblSearch.Location = new Point(0, 0);
+        lblSearch.Name = "lblSearch";
+        lblSearch.Size = new Size(549, 20);
+        lblSearch.TabIndex = 1;
+        lblSearch.Text = "Search Trainers";
+        // 
+        // rightCard
+        // 
+        rightCard.BackColor = Color.Transparent;
+        rightCard.BorderColor = Color.FromArgb(224, 227, 230);
+        rightCard.CardBackColor = Color.FromArgb(255, 255, 255);
+        rightCard.Controls.Add(grpTrainerForm);
+        rightCard.CornerRadius = 12;
+        rightCard.Dock = DockStyle.Fill;
+        rightCard.Location = new Point(597, 0);
+        rightCard.Margin = new Padding(8, 0, 0, 0);
+        rightCard.Name = "rightCard";
+        rightCard.Padding = new Padding(16);
+        rightCard.Size = new Size(419, 704);
+        rightCard.TabIndex = 1;
+        // 
+        // grpTrainerForm
+        // 
+        grpTrainerForm.BackColor = Color.White;
+        grpTrainerForm.Controls.Add(fieldsPanel);
+        grpTrainerForm.Controls.Add(footerTable);
+        grpTrainerForm.Controls.Add(formHeader);
+        grpTrainerForm.Dock = DockStyle.Fill;
+        grpTrainerForm.Location = new Point(16, 16);
+        grpTrainerForm.Name = "grpTrainerForm";
+        grpTrainerForm.Size = new Size(387, 672);
+        grpTrainerForm.TabIndex = 0;
+        // 
+        // fieldsPanel
+        // 
+        fieldsPanel.AutoScroll = true;
+        fieldsPanel.Controls.Add(chkAvailable);
+        fieldsPanel.Controls.Add(pSpecialty);
+        fieldsPanel.Controls.Add(pEmail);
+        fieldsPanel.Controls.Add(rowPhoneRate);
+        fieldsPanel.Controls.Add(pFullName);
+        fieldsPanel.Dock = DockStyle.Fill;
+        fieldsPanel.Location = new Point(0, 50);
+        fieldsPanel.Name = "fieldsPanel";
+        fieldsPanel.Padding = new Padding(0, 12, 0, 8);
+        fieldsPanel.Size = new Size(387, 530);
+        fieldsPanel.TabIndex = 0;
+        // 
+        // chkAvailable
+        // 
+        chkAvailable.Checked = true;
+        chkAvailable.CheckState = CheckState.Checked;
+        chkAvailable.Dock = DockStyle.Top;
+        chkAvailable.Location = new Point(0, 262);
+        chkAvailable.Name = "chkAvailable";
+        chkAvailable.Size = new Size(387, 32);
+        chkAvailable.TabIndex = 0;
+        chkAvailable.Text = "Available for class & 1-on-1 assignments";
+        // 
+        // pSpecialty
+        // 
+        pSpecialty.Controls.Add(boxSpecialty);
+        pSpecialty.Controls.Add(lblSpecialty);
+        pSpecialty.Dock = DockStyle.Top;
+        pSpecialty.Location = new Point(0, 200);
+        pSpecialty.Name = "pSpecialty";
+        pSpecialty.Padding = new Padding(0, 0, 0, 8);
+        pSpecialty.Size = new Size(387, 62);
+        pSpecialty.TabIndex = 1;
+        // 
+        // boxSpecialty
+        // 
+        boxSpecialty.BackColor = Color.Transparent;
+        boxSpecialty.BorderColor = Color.FromArgb(196, 199, 202);
+        boxSpecialty.CardBackColor = Color.White;
+        boxSpecialty.Controls.Add(cmbSpecialty);
+        boxSpecialty.CornerRadius = 8;
+        boxSpecialty.Dock = DockStyle.Fill;
+        boxSpecialty.Location = new Point(0, 20);
+        boxSpecialty.Name = "boxSpecialty";
+        boxSpecialty.Padding = new Padding(8, 4, 8, 4);
+        boxSpecialty.Size = new Size(387, 34);
+        boxSpecialty.TabIndex = 0;
+        // 
+        // cmbSpecialty
+        // 
+        cmbSpecialty.BackColor = Color.White;
+        cmbSpecialty.Dock = DockStyle.Fill;
+        cmbSpecialty.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbSpecialty.FlatStyle = FlatStyle.Flat;
+        cmbSpecialty.Items.AddRange(new object[] { "Strength & Conditioning", "HIIT & Cardio", "Mobility & Yoga", "Olympic Lifting" });
+        cmbSpecialty.Location = new Point(8, 4);
+        cmbSpecialty.Name = "cmbSpecialty";
+        cmbSpecialty.Size = new Size(371, 23);
+        cmbSpecialty.TabIndex = 0;
+        // 
+        // lblSpecialty
+        // 
+        lblSpecialty.Dock = DockStyle.Top;
+        lblSpecialty.Location = new Point(0, 0);
+        lblSpecialty.Name = "lblSpecialty";
+        lblSpecialty.Size = new Size(387, 20);
+        lblSpecialty.TabIndex = 1;
+        lblSpecialty.Text = "Specialty";
+        // 
+        // pEmail
+        // 
+        pEmail.Controls.Add(boxEmail);
+        pEmail.Controls.Add(lblEmail);
+        pEmail.Dock = DockStyle.Top;
+        pEmail.Location = new Point(0, 138);
+        pEmail.Name = "pEmail";
+        pEmail.Padding = new Padding(0, 0, 0, 8);
+        pEmail.Size = new Size(387, 62);
+        pEmail.TabIndex = 2;
+        // 
+        // boxEmail
+        // 
+        boxEmail.BackColor = Color.Transparent;
+        boxEmail.BorderColor = Color.FromArgb(196, 199, 202);
+        boxEmail.CardBackColor = Color.White;
+        boxEmail.Controls.Add(txtEmail);
+        boxEmail.CornerRadius = 8;
+        boxEmail.Dock = DockStyle.Fill;
+        boxEmail.Location = new Point(0, 20);
+        boxEmail.Name = "boxEmail";
+        boxEmail.Padding = new Padding(12, 6, 12, 6);
+        boxEmail.Size = new Size(387, 34);
+        boxEmail.TabIndex = 0;
+        // 
+        // txtEmail
+        // 
+        txtEmail.BackColor = Color.White;
+        txtEmail.BorderStyle = BorderStyle.None;
+        txtEmail.Dock = DockStyle.Fill;
+        txtEmail.Location = new Point(12, 6);
+        txtEmail.Name = "txtEmail";
+        txtEmail.Size = new Size(363, 16);
+        txtEmail.TabIndex = 0;
+        // 
+        // lblEmail
+        // 
+        lblEmail.Dock = DockStyle.Top;
+        lblEmail.Location = new Point(0, 0);
+        lblEmail.Name = "lblEmail";
+        lblEmail.Size = new Size(387, 20);
+        lblEmail.TabIndex = 1;
+        lblEmail.Text = "Email";
+        // 
+        // rowPhoneRate
+        // 
+        rowPhoneRate.ColumnCount = 2;
+        rowPhoneRate.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        rowPhoneRate.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        rowPhoneRate.Controls.Add(pPhone, 0, 0);
+        rowPhoneRate.Controls.Add(pRate, 1, 0);
+        rowPhoneRate.Dock = DockStyle.Top;
+        rowPhoneRate.Location = new Point(0, 74);
+        rowPhoneRate.Name = "rowPhoneRate";
+        rowPhoneRate.RowCount = 1;
+        rowPhoneRate.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        rowPhoneRate.Size = new Size(387, 64);
+        rowPhoneRate.TabIndex = 3;
+        // 
+        // pPhone
+        // 
+        pPhone.Controls.Add(boxPhone);
+        pPhone.Controls.Add(lblPhone);
+        pPhone.Dock = DockStyle.Fill;
+        pPhone.Location = new Point(3, 3);
+        pPhone.Name = "pPhone";
+        pPhone.Padding = new Padding(0, 0, 8, 8);
+        pPhone.Size = new Size(187, 58);
+        pPhone.TabIndex = 0;
+        // 
+        // boxPhone
+        // 
+        boxPhone.BackColor = Color.Transparent;
+        boxPhone.BorderColor = Color.FromArgb(196, 199, 202);
+        boxPhone.CardBackColor = Color.White;
+        boxPhone.Controls.Add(txtPhone);
+        boxPhone.CornerRadius = 8;
+        boxPhone.Dock = DockStyle.Fill;
+        boxPhone.Location = new Point(0, 20);
+        boxPhone.Name = "boxPhone";
+        boxPhone.Padding = new Padding(12, 6, 12, 6);
+        boxPhone.Size = new Size(179, 30);
+        boxPhone.TabIndex = 0;
+        // 
+        // txtPhone
+        // 
+        txtPhone.BackColor = Color.White;
+        txtPhone.BorderStyle = BorderStyle.None;
+        txtPhone.Dock = DockStyle.Fill;
+        txtPhone.Location = new Point(12, 6);
+        txtPhone.Name = "txtPhone";
+        txtPhone.Size = new Size(155, 16);
+        txtPhone.TabIndex = 0;
+        // 
+        // lblPhone
+        // 
+        lblPhone.Dock = DockStyle.Top;
+        lblPhone.Location = new Point(0, 0);
+        lblPhone.Name = "lblPhone";
+        lblPhone.Size = new Size(179, 20);
+        lblPhone.TabIndex = 1;
+        lblPhone.Text = "Phone";
+        // 
+        // pRate
+        // 
+        pRate.Controls.Add(boxRate);
+        pRate.Controls.Add(lblRate);
+        pRate.Dock = DockStyle.Fill;
+        pRate.Location = new Point(196, 3);
+        pRate.Name = "pRate";
+        pRate.Padding = new Padding(8, 0, 0, 8);
+        pRate.Size = new Size(188, 58);
+        pRate.TabIndex = 1;
+        // 
+        // boxRate
+        // 
+        boxRate.BackColor = Color.Transparent;
+        boxRate.BorderColor = Color.FromArgb(196, 199, 202);
+        boxRate.CardBackColor = Color.White;
+        boxRate.Controls.Add(numHourlyRate);
+        boxRate.CornerRadius = 8;
+        boxRate.Dock = DockStyle.Fill;
+        boxRate.Location = new Point(8, 20);
+        boxRate.Name = "boxRate";
+        boxRate.Padding = new Padding(12, 6, 12, 6);
+        boxRate.Size = new Size(180, 30);
+        boxRate.TabIndex = 0;
+        // 
+        // numHourlyRate
+        // 
+        numHourlyRate.BackColor = Color.White;
+        numHourlyRate.BorderStyle = BorderStyle.None;
+        numHourlyRate.DecimalPlaces = 2;
+        numHourlyRate.Dock = DockStyle.Fill;
+        numHourlyRate.Location = new Point(12, 6);
+        numHourlyRate.Maximum = new decimal(new int[] { 5000, 0, 0, 0 });
+        numHourlyRate.Name = "numHourlyRate";
+        numHourlyRate.Size = new Size(156, 19);
+        numHourlyRate.TabIndex = 0;
+        numHourlyRate.Value = new decimal(new int[] { 65, 0, 0, 0 });
+        // 
+        // lblRate
+        // 
+        lblRate.Dock = DockStyle.Top;
+        lblRate.Location = new Point(8, 0);
+        lblRate.Name = "lblRate";
+        lblRate.Size = new Size(180, 20);
+        lblRate.TabIndex = 1;
+        lblRate.Text = "Hourly Rate ($)";
+        // 
+        // pFullName
+        // 
+        pFullName.Controls.Add(boxFullName);
+        pFullName.Controls.Add(lblFullName);
+        pFullName.Dock = DockStyle.Top;
+        pFullName.Location = new Point(0, 12);
+        pFullName.Name = "pFullName";
+        pFullName.Padding = new Padding(0, 0, 0, 8);
+        pFullName.Size = new Size(387, 62);
+        pFullName.TabIndex = 4;
+        // 
+        // boxFullName
+        // 
+        boxFullName.BackColor = Color.Transparent;
+        boxFullName.BorderColor = Color.FromArgb(196, 199, 202);
+        boxFullName.CardBackColor = Color.White;
+        boxFullName.Controls.Add(txtFullName);
+        boxFullName.CornerRadius = 8;
+        boxFullName.Dock = DockStyle.Fill;
+        boxFullName.Location = new Point(0, 20);
+        boxFullName.Name = "boxFullName";
+        boxFullName.Padding = new Padding(12, 6, 12, 6);
+        boxFullName.Size = new Size(387, 34);
+        boxFullName.TabIndex = 0;
+        // 
+        // txtFullName
+        // 
+        txtFullName.BackColor = Color.White;
+        txtFullName.BorderStyle = BorderStyle.None;
+        txtFullName.Dock = DockStyle.Fill;
+        txtFullName.Location = new Point(12, 6);
+        txtFullName.Name = "txtFullName";
+        txtFullName.Size = new Size(363, 16);
+        txtFullName.TabIndex = 0;
+        // 
+        // lblFullName
+        // 
+        lblFullName.Dock = DockStyle.Top;
+        lblFullName.Location = new Point(0, 0);
+        lblFullName.Name = "lblFullName";
+        lblFullName.Size = new Size(387, 20);
+        lblFullName.TabIndex = 1;
+        lblFullName.Text = "Full Name";
+        // 
+        // footerTable
+        // 
+        footerTable.ColumnCount = 2;
+        footerTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        footerTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+        footerTable.Controls.Add(btnAdd, 0, 0);
+        footerTable.Controls.Add(btnUpdate, 1, 0);
+        footerTable.Controls.Add(btnDelete, 0, 1);
+        footerTable.Controls.Add(btnClear, 1, 1);
+        footerTable.Dock = DockStyle.Bottom;
+        footerTable.Location = new Point(0, 580);
+        footerTable.Name = "footerTable";
+        footerTable.Padding = new Padding(0, 8, 0, 0);
+        footerTable.RowCount = 2;
+        footerTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        footerTable.RowStyles.Add(new RowStyle(SizeType.Percent, 50F));
+        footerTable.Size = new Size(387, 92);
+        footerTable.TabIndex = 1;
+        // 
+        // btnAdd
+        // 
+        btnAdd.Dock = DockStyle.Fill;
+        btnAdd.FlatStyle = FlatStyle.Flat;
+        btnAdd.Font = new Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Pixel);
+        btnAdd.IconKind = null;
+        btnAdd.Location = new Point(0, 8);
+        btnAdd.Margin = new Padding(0, 0, 4, 4);
+        btnAdd.Name = "btnAdd";
+        btnAdd.Size = new Size(189, 38);
+        btnAdd.TabIndex = 0;
+        btnAdd.Text = "Add";
+        // 
+        // btnUpdate
+        // 
+        btnUpdate.Dock = DockStyle.Fill;
+        btnUpdate.FlatStyle = FlatStyle.Flat;
+        btnUpdate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
+        btnUpdate.IconKind = null;
+        btnUpdate.Location = new Point(197, 8);
+        btnUpdate.Margin = new Padding(4, 0, 0, 4);
+        btnUpdate.Name = "btnUpdate";
+        btnUpdate.Outlined = false;
+        btnUpdate.Size = new Size(190, 38);
+        btnUpdate.TabIndex = 1;
+        btnUpdate.Text = "Update";
+        // 
+        // btnDelete
+        // 
+        btnDelete.Dock = DockStyle.Fill;
+        btnDelete.FlatStyle = FlatStyle.Flat;
+        btnDelete.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
+        btnDelete.IconKind = null;
+        btnDelete.Location = new Point(0, 54);
+        btnDelete.Margin = new Padding(0, 4, 4, 0);
+        btnDelete.Name = "btnDelete";
+        btnDelete.Size = new Size(189, 38);
+        btnDelete.TabIndex = 2;
+        btnDelete.Text = "Delete";
+        // 
+        // btnClear
+        // 
+        btnClear.Dock = DockStyle.Fill;
+        btnClear.FlatStyle = FlatStyle.Flat;
+        btnClear.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
+        btnClear.IconKind = null;
+        btnClear.Location = new Point(197, 54);
+        btnClear.Margin = new Padding(4, 4, 0, 0);
+        btnClear.Name = "btnClear";
+        btnClear.Outlined = true;
+        btnClear.Size = new Size(190, 38);
+        btnClear.TabIndex = 3;
+        btnClear.Text = "Clear";
+        // 
+        // formHeader
+        // 
+        formHeader.Controls.Add(lblSelectedId);
+        formHeader.Controls.Add(lblFormTitle);
+        formHeader.Controls.Add(formHeaderDivider);
+        formHeader.Dock = DockStyle.Top;
+        formHeader.Location = new Point(0, 0);
+        formHeader.Name = "formHeader";
+        formHeader.Size = new Size(387, 50);
+        formHeader.TabIndex = 2;
+        // 
+        // lblSelectedId
+        // 
+        lblSelectedId.AutoSize = true;
+        lblSelectedId.ForeColor = Color.FromArgb(91, 95, 98);
+        lblSelectedId.Location = new Point(0, 22);
+        lblSelectedId.Name = "lblSelectedId";
+        lblSelectedId.Size = new Size(97, 15);
+        lblSelectedId.TabIndex = 0;
+        lblSelectedId.Text = "Selected: TRN-01";
+        // 
+        // lblFormTitle
+        // 
+        lblFormTitle.AutoSize = true;
+        lblFormTitle.Location = new Point(0, 0);
+        lblFormTitle.Name = "lblFormTitle";
+        lblFormTitle.Size = new Size(81, 15);
+        lblFormTitle.TabIndex = 1;
+        lblFormTitle.Text = "Trainer Details";
+        // 
+        // formHeaderDivider
+        // 
+        formHeaderDivider.BackColor = Color.FromArgb(224, 227, 230);
+        formHeaderDivider.Dock = DockStyle.Bottom;
+        formHeaderDivider.Location = new Point(0, 49);
+        formHeaderDivider.Name = "formHeaderDivider";
+        formHeaderDivider.Size = new Size(387, 1);
+        formHeaderDivider.TabIndex = 2;
+        // 
+        // ucTrainers
+        // 
+        BackColor = Color.FromArgb(244, 246, 250);
+        Controls.Add(splitTable);
+        Name = "ucTrainers";
+        Size = new Size(1016, 704);
+        splitTable.ResumeLayout(false);
+        leftCard.ResumeLayout(false);
+        gridHost.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)dgvTrainers).EndInit();
+        searchHeader.ResumeLayout(false);
+        searchBox.ResumeLayout(false);
+        searchBox.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)picSearch).EndInit();
+        rightCard.ResumeLayout(false);
+        grpTrainerForm.ResumeLayout(false);
+        fieldsPanel.ResumeLayout(false);
+        pSpecialty.ResumeLayout(false);
+        boxSpecialty.ResumeLayout(false);
+        pEmail.ResumeLayout(false);
+        boxEmail.ResumeLayout(false);
+        boxEmail.PerformLayout();
+        rowPhoneRate.ResumeLayout(false);
+        pPhone.ResumeLayout(false);
+        boxPhone.ResumeLayout(false);
+        boxPhone.PerformLayout();
+        pRate.ResumeLayout(false);
+        boxRate.ResumeLayout(false);
+        ((System.ComponentModel.ISupportInitialize)numHourlyRate).EndInit();
+        pFullName.ResumeLayout(false);
+        boxFullName.ResumeLayout(false);
+        boxFullName.PerformLayout();
+        footerTable.ResumeLayout(false);
+        formHeader.ResumeLayout(false);
+        formHeader.PerformLayout();
+        ResumeLayout(false);
+    }
+}

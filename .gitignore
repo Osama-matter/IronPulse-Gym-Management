@@ -1,0 +1,16 @@
+## Visual Studio / .NET
+.vs/
+bin/
+obj/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.ncb
+*.pdb
+*.cache
+TestResults/
+packages/
+*.dbmdl
+*.bak

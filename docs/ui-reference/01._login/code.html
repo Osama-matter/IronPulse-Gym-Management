@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — IronPulse Gym Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-navy': '#1F2A44',
+        'on-dark-navy': '#FFFFFF',
+        'dark-navy-hover': '#25304A',
+        'dark-navy-active': '#3B4662',
+        'accent-orange': '#FF7A1A',
+        'on-accent-orange': '#0F1B34',
+        'accent-orange-hover': '#EB6B01',
+        'accent-orange-tint': '#FFEDE5',
+        'light-gray-bg': '#F4F6FA',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1F',
+        'on-surface-muted': '#5B5F62',
+        'surface-subtle': '#EFF1F5',
+        'outline': '#E0E3E6',
+        'outline-strong': '#C4C7CA',
+        'primary': '#1F2A44',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3B4662',
+        'primary-tint': '#EEF0FF',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#002109',
+        'danger': '#BF0715',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'warning': '#9C4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '400' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-gray-bg text-on-surface font-body">
+  <div class="min-h-[1024px] w-full flex flex-col bg-light-gray-bg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- WinForms Window Chrome Bar (1200x720) -->
+    <header class="bg-dark-navy text-on-dark-navy px-gutter-lg py-gutter-sm flex items-center justify-between border-b border-dark-navy-active">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-accent-orange" aria-hidden="true">fitness_center</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">IronPulse Gym Management — Sign In</span>
+        <span class="font-mono text-mono-sm bg-dark-navy-active text-on-dark-navy px-gutter-sm py-0.5 rounded-sm" data-design-text-token="mono-sm">frmLogin (1200x720)</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm text-on-dark-navy">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">minimize</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">crop_square</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </div>
+    </header>
+
+    <!-- Main Centered Split Auth Layout -->
+    <main class="flex-1 flex items-center justify-center p-section">
+      <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-surface border border-outline rounded-md overflow-hidden">
+        <!-- Left Brand Panel -->
+        <section class="bg-dark-navy text-on-dark-navy p-section flex flex-col justify-between gap-section">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded bg-accent-orange text-on-accent-orange flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">fitness_center</span>
+              </div>
+              <div>
+                <h1 class="font-display text-headline-lg text-on-dark-navy" data-design-text-token="headline-lg">IronPulse</h1>
+                <p class="font-body text-body-sm text-primary-tint" data-design-text-token="body-sm">Gym Management System</p>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-primary-tint leading-relaxed" data-design-text-token="body-md">
+              Front-desk operations, member subscriptions, trainer schedules, equipment maintenance, and daily check-ins in one desktop workspace.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm border-t border-dark-navy-active pt-gutter-lg">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent-orange" aria-hidden="true">verified_user</span>
+              <span class="font-body text-body-sm text-on-dark-navy" data-design-text-token="body-sm">Role-based access for Managers &amp; Front Desk</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent-orange" aria-hidden="true">qr_code_scanner</span>
+              <span class="font-body text-body-sm text-on-dark-navy" data-design-text-token="body-sm">Instant Member ID check-in &amp; receipt printing</span>
+            </div>
+            <p class="font-mono text-mono-sm text-primary-tint pt-gutter-xs" data-design-text-token="mono-sm">v2.4.0 • Windows Forms Desktop</p>
+          </div>
+        </section>
+
+        <!-- Right Sign-In Form -->
+        <section class="p-section flex flex-col justify-center gap-gutter-lg bg-surface">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Staff Sign In</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Enter your staff credentials to open the dashboard.</p>
+          </div>
+
+          <form class="flex flex-col gap-gutter-md">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+              <span class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Username</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtUsername</span>
+              </span>
+              <input type="text" value="elena.vance" placeholder="Enter staff username" class="w-full rounded border border-outline-strong bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+            </label>
+
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+              <span class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">txtPassword</span>
+              </span>
+              <span class="relative flex items-center">
+                <input id="txtPassword" type="password" value="••••••••••••" placeholder="Enter password" class="w-full rounded border border-outline-strong bg-surface pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-accent-orange focus:ring-1 focus:ring-accent-orange">
+                <button type="button" aria-label="Toggle password visibility" onclick="const p=document.getElementById(&#39;txtPassword&#39;);p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" class="absolute right-2.5 text-on-surface-muted hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+                </button>
+              </span>
+            </label>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input type="checkbox" checked class="rounded-sm border-outline-strong text-dark-navy focus:ring-accent-orange">
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Remember username</span>
+                <span class="font-mono text-mono-sm text-on-surface-muted bg-surface-subtle px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">chkRemember</span>
+              </label>
+              <a href="#reset" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+            </div>
+
+            <!-- Status / Error Message Slot -->
+            <div class="flex items-center justify-between gap-gutter-sm bg-success-container text-on-success-container px-gutter-md py-gutter-sm rounded">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Database connected (SQL Server LocalDB)</span>
+              </div>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">lblStatus</span>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-accent-orange text-on-accent-orange hover:bg-accent-orange-hover font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-navy cursor-pointer">
+              <span class="material-symbols-outlined" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg">Sign In</span>
+              <span class="font-mono text-mono-sm bg-surface text-on-surface px-1.5 py-0.5 rounded-sm" data-design-text-token="mono-sm">btnLogin</span>
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
