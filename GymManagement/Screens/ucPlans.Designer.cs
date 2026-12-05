@@ -379,7 +379,7 @@ partial class ucPlans
         numDurationDays.Name = "numDurationDays";
         numDurationDays.Size = new Size(155, 19);
         numDurationDays.TabIndex = 0;
-        numDurationDays.Value = new decimal(new int[] { 365, 0, 0, 0 });
+        numDurationDays.Value = new decimal(new int[] { 30, 0, 0, 0 });
         // 
         // lblDays
         // 
@@ -426,7 +426,6 @@ partial class ucPlans
         numPrice.Name = "numPrice";
         numPrice.Size = new Size(156, 19);
         numPrice.TabIndex = 0;
-        numPrice.Value = new decimal(new int[] { 380, 0, 0, 0 });
         // 
         // lblPrice
         // 
@@ -571,9 +570,8 @@ partial class ucPlans
         lblSelectedId.ForeColor = Color.FromArgb(91, 95, 98);
         lblSelectedId.Location = new Point(0, 22);
         lblSelectedId.Name = "lblSelectedId";
-        lblSelectedId.Size = new Size(96, 15);
+        lblSelectedId.Size = new Size(0, 15);
         lblSelectedId.TabIndex = 0;
-        lblSelectedId.Text = "Selected: PLN-01";
         // 
         // lblFormTitle
         // 

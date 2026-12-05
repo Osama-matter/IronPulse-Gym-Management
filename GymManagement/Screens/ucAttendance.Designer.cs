@@ -50,6 +50,7 @@ partial class ucAttendance
         lblMemberId = new Label();
         btnRow = new TableLayoutPanel();
         btnCheckIn = new GymManagement.Controls.SuccessButton();
+        btnCheckOut = new GymManagement.Controls.SecondaryButton();
         spacer = new Panel();
         logCard = new GymManagement.Controls.RoundedCard();
         gridHost = new GymManagement.Controls.RoundedCard();
@@ -109,7 +110,7 @@ partial class ucAttendance
         lblSubInfo.Name = "lblSubInfo";
         lblSubInfo.Size = new Size(262, 15);
         lblSubInfo.TabIndex = 0;
-        lblSubInfo.Text = "Subscription: Annual Pro • Valid until 2027-01-15";
+        lblSubInfo.Text = "";
         // 
         // lblCheckInMessage
         // 
@@ -119,7 +120,7 @@ partial class ucAttendance
         lblCheckInMessage.Name = "lblCheckInMessage";
         lblCheckInMessage.Size = new Size(307, 15);
         lblCheckInMessage.TabIndex = 1;
-        lblCheckInMessage.Text = "Welcome, Jordan Alvarez! Check-In recorded at 02:41 PM";
+        lblCheckInMessage.Text = "";
         // 
         // picVerified
         // 
@@ -180,7 +181,7 @@ partial class ucAttendance
         txtMemberId.PlaceholderText = "MEM-XXXX";
         txtMemberId.Size = new Size(438, 16);
         txtMemberId.TabIndex = 0;
-        txtMemberId.Text = "MEM-1042";
+        txtMemberId.Text = "";
         // 
         // lblMemberId
         // 
@@ -197,6 +198,7 @@ partial class ucAttendance
         btnRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         btnRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
         btnRow.Controls.Add(btnCheckIn, 0, 0);
+        btnRow.Controls.Add(btnCheckOut, 1, 0);
         btnRow.Dock = DockStyle.Fill;
         btnRow.Location = new Point(491, 3);
         btnRow.Name = "btnRow";
@@ -218,6 +220,15 @@ partial class ucAttendance
         btnCheckIn.Size = new Size(229, 58);
         btnCheckIn.TabIndex = 0;
         btnCheckIn.Text = "Check-In";
+        // 
+        // btnCheckOut
+        // 
+        btnCheckOut.Dock = DockStyle.Fill;
+        btnCheckOut.Margin = new Padding(6, 0, 0, 0);
+        btnCheckOut.Name = "btnCheckOut";
+        btnCheckOut.Size = new Size(229, 58);
+        btnCheckOut.TabIndex = 1;
+        btnCheckOut.Text = "Check-Out";
         // 
         // spacer
         // 
@@ -282,7 +293,7 @@ partial class ucAttendance
         lblLogSub.Name = "lblLogSub";
         lblLogSub.Size = new Size(305, 15);
         lblLogSub.TabIndex = 0;
-        lblLogSub.Text = "128 total check-ins today • 42 members currently in gym";
+        lblLogSub.Text = "";
         // 
         // lblLogTitle
         // 
@@ -291,7 +302,7 @@ partial class ucAttendance
         lblLogTitle.Name = "lblLogTitle";
         lblLogTitle.Size = new Size(203, 15);
         lblLogTitle.TabIndex = 1;
-        lblLogTitle.Text = "Today's Attendance Log (2026-12-04)";
+        lblLogTitle.Text = "Today's Attendance Log";
         // 
         // ucAttendance
         // 

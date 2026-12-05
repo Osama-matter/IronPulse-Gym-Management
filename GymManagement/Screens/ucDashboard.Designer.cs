@@ -7,10 +7,23 @@ partial class ucDashboard
 
     private System.Windows.Forms.TableLayoutPanel rootTable = null!;
     private System.Windows.Forms.TableLayoutPanel kpiGrid = null!;
-    private GymManagement.Controls.StatCard cardMembers = null!;
-    private GymManagement.Controls.StatCard cardSubs = null!;
-    private GymManagement.Controls.StatCard cardRev = null!;
-    private GymManagement.Controls.StatCard cardCheckIns = null!;
+
+    private GymManagement.Controls.RoundedCard cardMembers = null!;
+    private System.Windows.Forms.Label lblMembersTitle = null!;
+    private GymManagement.Controls.StatusBadge bdgMembers = null!;
+
+    private GymManagement.Controls.RoundedCard cardSubs = null!;
+    private System.Windows.Forms.Label lblSubsTitle = null!;
+    private GymManagement.Controls.StatusBadge bdgSubs = null!;
+
+    private GymManagement.Controls.RoundedCard cardRev = null!;
+    private System.Windows.Forms.Label lblRevTitle = null!;
+    private GymManagement.Controls.StatusBadge bdgRev = null!;
+
+    private GymManagement.Controls.RoundedCard cardCheckIns = null!;
+    private System.Windows.Forms.Label lblCheckInsTitle = null!;
+    private GymManagement.Controls.StatusBadge bdgCheckIns = null!;
+
     private System.Windows.Forms.TableLayoutPanel bottomSplit = null!;
     private GymManagement.Controls.RoundedCard expiringCard = null!;
     private System.Windows.Forms.Panel expiringHeader = null!;
@@ -45,6 +58,22 @@ partial class ucDashboard
     {
         rootTable = new TableLayoutPanel();
         kpiGrid = new TableLayoutPanel();
+        cardMembers = new GymManagement.Controls.RoundedCard();
+        bdgMembers = new GymManagement.Controls.StatusBadge();
+        lblTotalMembers = new Label();
+        lblMembersTitle = new Label();
+        cardSubs = new GymManagement.Controls.RoundedCard();
+        bdgSubs = new GymManagement.Controls.StatusBadge();
+        lblActiveSubs = new Label();
+        lblSubsTitle = new Label();
+        cardRev = new GymManagement.Controls.RoundedCard();
+        bdgRev = new GymManagement.Controls.StatusBadge();
+        lblMonthlyRev = new Label();
+        lblRevTitle = new Label();
+        cardCheckIns = new GymManagement.Controls.RoundedCard();
+        bdgCheckIns = new GymManagement.Controls.StatusBadge();
+        lblTodayCheckIns = new Label();
+        lblCheckInsTitle = new Label();
         bottomSplit = new TableLayoutPanel();
         expiringCard = new GymManagement.Controls.RoundedCard();
         expiringGridHost = new GymManagement.Controls.RoundedCard();
@@ -61,6 +90,11 @@ partial class ucDashboard
         lblChartSub = new Label();
         lblChartTitle = new Label();
         rootTable.SuspendLayout();
+        kpiGrid.SuspendLayout();
+        cardMembers.SuspendLayout();
+        cardSubs.SuspendLayout();
+        cardRev.SuspendLayout();
+        cardCheckIns.SuspendLayout();
         bottomSplit.SuspendLayout();
         expiringCard.SuspendLayout();
         expiringGridHost.SuspendLayout();
@@ -94,6 +128,10 @@ partial class ucDashboard
         kpiGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
         kpiGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
         kpiGrid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
+        kpiGrid.Controls.Add(cardMembers, 0, 0);
+        kpiGrid.Controls.Add(cardSubs, 1, 0);
+        kpiGrid.Controls.Add(cardRev, 2, 0);
+        kpiGrid.Controls.Add(cardCheckIns, 3, 0);
         kpiGrid.Dock = DockStyle.Fill;
         kpiGrid.Location = new Point(0, 0);
         kpiGrid.Margin = new Padding(0, 0, 0, 16);
@@ -102,6 +140,202 @@ partial class ucDashboard
         kpiGrid.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         kpiGrid.Size = new Size(1016, 108);
         kpiGrid.TabIndex = 0;
+        // 
+        // cardMembers
+        // 
+        cardMembers.BackColor = Color.Transparent;
+        cardMembers.BorderColor = Color.FromArgb(224, 227, 230);
+        cardMembers.CardBackColor = Color.FromArgb(255, 255, 255);
+        cardMembers.Controls.Add(bdgMembers);
+        cardMembers.Controls.Add(lblTotalMembers);
+        cardMembers.Controls.Add(lblMembersTitle);
+        cardMembers.CornerRadius = 12;
+        cardMembers.Dock = DockStyle.Fill;
+        cardMembers.Location = new Point(0, 0);
+        cardMembers.Margin = new Padding(0, 0, 12, 0);
+        cardMembers.Name = "cardMembers";
+        cardMembers.Padding = new Padding(16);
+        cardMembers.Size = new Size(242, 108);
+        cardMembers.TabIndex = 0;
+        // 
+        // bdgMembers
+        // 
+        bdgMembers.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        bdgMembers.BackColor = Color.Transparent;
+        bdgMembers.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Pixel);
+        bdgMembers.Location = new Point(140, 66);
+        bdgMembers.Name = "bdgMembers";
+        bdgMembers.Size = new Size(34, 22);
+        bdgMembers.TabIndex = 0;
+        bdgMembers.Text = "—";
+        bdgMembers.Variant = GymManagement.Controls.BadgeVariant.Success;
+        // 
+        // lblTotalMembers
+        // 
+        lblTotalMembers.AutoSize = true;
+        lblTotalMembers.ForeColor = Color.FromArgb(25, 28, 31);
+        lblTotalMembers.Location = new Point(16, 52);
+        lblTotalMembers.Name = "lblTotalMembers";
+        lblTotalMembers.Size = new Size(13, 15);
+        lblTotalMembers.TabIndex = 1;
+        lblTotalMembers.Text = "0";
+        // 
+        // lblMembersTitle
+        // 
+        lblMembersTitle.AutoSize = true;
+        lblMembersTitle.ForeColor = Color.FromArgb(91, 95, 98);
+        lblMembersTitle.Location = new Point(16, 16);
+        lblMembersTitle.Name = "lblMembersTitle";
+        lblMembersTitle.Size = new Size(86, 15);
+        lblMembersTitle.TabIndex = 2;
+        lblMembersTitle.Text = "Total Members";
+        // 
+        // cardSubs
+        // 
+        cardSubs.BackColor = Color.Transparent;
+        cardSubs.BorderColor = Color.FromArgb(224, 227, 230);
+        cardSubs.CardBackColor = Color.FromArgb(255, 255, 255);
+        cardSubs.Controls.Add(bdgSubs);
+        cardSubs.Controls.Add(lblActiveSubs);
+        cardSubs.Controls.Add(lblSubsTitle);
+        cardSubs.CornerRadius = 12;
+        cardSubs.Dock = DockStyle.Fill;
+        cardSubs.Location = new Point(258, 0);
+        cardSubs.Margin = new Padding(4, 0, 8, 0);
+        cardSubs.Name = "cardSubs";
+        cardSubs.Padding = new Padding(16);
+        cardSubs.Size = new Size(242, 108);
+        cardSubs.TabIndex = 1;
+        // 
+        // bdgSubs
+        // 
+        bdgSubs.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        bdgSubs.BackColor = Color.Transparent;
+        bdgSubs.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Pixel);
+        bdgSubs.Location = new Point(140, 66);
+        bdgSubs.Name = "bdgSubs";
+        bdgSubs.Size = new Size(34, 22);
+        bdgSubs.TabIndex = 0;
+        bdgSubs.Text = "—";
+        bdgSubs.Variant = GymManagement.Controls.BadgeVariant.Warning;
+        // 
+        // lblActiveSubs
+        // 
+        lblActiveSubs.AutoSize = true;
+        lblActiveSubs.ForeColor = Color.FromArgb(25, 28, 31);
+        lblActiveSubs.Location = new Point(16, 52);
+        lblActiveSubs.Name = "lblActiveSubs";
+        lblActiveSubs.Size = new Size(13, 15);
+        lblActiveSubs.TabIndex = 1;
+        lblActiveSubs.Text = "0";
+        // 
+        // lblSubsTitle
+        // 
+        lblSubsTitle.AutoSize = true;
+        lblSubsTitle.ForeColor = Color.FromArgb(91, 95, 98);
+        lblSubsTitle.Location = new Point(16, 16);
+        lblSubsTitle.Name = "lblSubsTitle";
+        lblSubsTitle.Size = new Size(114, 15);
+        lblSubsTitle.TabIndex = 2;
+        lblSubsTitle.Text = "Active Subscriptions";
+        // 
+        // cardRev
+        // 
+        cardRev.BackColor = Color.Transparent;
+        cardRev.BorderColor = Color.FromArgb(224, 227, 230);
+        cardRev.CardBackColor = Color.FromArgb(255, 255, 255);
+        cardRev.Controls.Add(bdgRev);
+        cardRev.Controls.Add(lblMonthlyRev);
+        cardRev.Controls.Add(lblRevTitle);
+        cardRev.CornerRadius = 12;
+        cardRev.Dock = DockStyle.Fill;
+        cardRev.Location = new Point(516, 0);
+        cardRev.Margin = new Padding(8, 0, 4, 0);
+        cardRev.Name = "cardRev";
+        cardRev.Padding = new Padding(16);
+        cardRev.Size = new Size(242, 108);
+        cardRev.TabIndex = 2;
+        // 
+        // bdgRev
+        // 
+        bdgRev.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        bdgRev.BackColor = Color.Transparent;
+        bdgRev.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Pixel);
+        bdgRev.Location = new Point(156, 66);
+        bdgRev.Name = "bdgRev";
+        bdgRev.Size = new Size(34, 22);
+        bdgRev.TabIndex = 0;
+        bdgRev.Text = "—";
+        bdgRev.Variant = GymManagement.Controls.BadgeVariant.Success;
+        // 
+        // lblMonthlyRev
+        // 
+        lblMonthlyRev.AutoSize = true;
+        lblMonthlyRev.ForeColor = Color.FromArgb(25, 28, 31);
+        lblMonthlyRev.Location = new Point(16, 52);
+        lblMonthlyRev.Name = "lblMonthlyRev";
+        lblMonthlyRev.Size = new Size(19, 15);
+        lblMonthlyRev.TabIndex = 1;
+        lblMonthlyRev.Text = "$0";
+        // 
+        // lblRevTitle
+        // 
+        lblRevTitle.AutoSize = true;
+        lblRevTitle.ForeColor = Color.FromArgb(91, 95, 98);
+        lblRevTitle.Location = new Point(16, 16);
+        lblRevTitle.Name = "lblRevTitle";
+        lblRevTitle.Size = new Size(100, 15);
+        lblRevTitle.TabIndex = 2;
+        lblRevTitle.Text = "Monthly Revenue";
+        // 
+        // cardCheckIns
+        // 
+        cardCheckIns.BackColor = Color.Transparent;
+        cardCheckIns.BorderColor = Color.FromArgb(224, 227, 230);
+        cardCheckIns.CardBackColor = Color.FromArgb(255, 255, 255);
+        cardCheckIns.Controls.Add(bdgCheckIns);
+        cardCheckIns.Controls.Add(lblTodayCheckIns);
+        cardCheckIns.Controls.Add(lblCheckInsTitle);
+        cardCheckIns.CornerRadius = 12;
+        cardCheckIns.Dock = DockStyle.Fill;
+        cardCheckIns.Location = new Point(774, 0);
+        cardCheckIns.Margin = new Padding(12, 0, 0, 0);
+        cardCheckIns.Name = "cardCheckIns";
+        cardCheckIns.Padding = new Padding(16);
+        cardCheckIns.Size = new Size(242, 108);
+        cardCheckIns.TabIndex = 3;
+        // 
+        // bdgCheckIns
+        // 
+        bdgCheckIns.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+        bdgCheckIns.BackColor = Color.Transparent;
+        bdgCheckIns.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Pixel);
+        bdgCheckIns.Location = new Point(144, 66);
+        bdgCheckIns.Name = "bdgCheckIns";
+        bdgCheckIns.Size = new Size(34, 22);
+        bdgCheckIns.TabIndex = 0;
+        bdgCheckIns.Text = "—";
+        bdgCheckIns.Variant = GymManagement.Controls.BadgeVariant.Primary;
+        // 
+        // lblTodayCheckIns
+        // 
+        lblTodayCheckIns.AutoSize = true;
+        lblTodayCheckIns.ForeColor = Color.FromArgb(25, 28, 31);
+        lblTodayCheckIns.Location = new Point(16, 52);
+        lblTodayCheckIns.Name = "lblTodayCheckIns";
+        lblTodayCheckIns.Size = new Size(13, 15);
+        lblTodayCheckIns.TabIndex = 1;
+        lblTodayCheckIns.Text = "0";
+        // 
+        // lblCheckInsTitle
+        // 
+        lblCheckInsTitle.AutoSize = true;
+        lblCheckInsTitle.ForeColor = Color.FromArgb(91, 95, 98);
+        lblCheckInsTitle.Location = new Point(16, 16);
+        lblCheckInsTitle.Name = "lblCheckInsTitle";
+        lblCheckInsTitle.Size = new Size(103, 15);
+        lblCheckInsTitle.TabIndex = 2;
+        lblCheckInsTitle.Text = "Today's Check-Ins";
         // 
         // bottomSplit
         // 
@@ -227,11 +461,10 @@ partial class ucDashboard
         lblChartGrowth.AutoSize = true;
         lblChartGrowth.Dock = DockStyle.Right;
         lblChartGrowth.ForeColor = Color.FromArgb(0, 110, 45);
-        lblChartGrowth.Location = new Point(310, 0);
+        lblChartGrowth.Location = new Point(387, 0);
         lblChartGrowth.Name = "lblChartGrowth";
-        lblChartGrowth.Size = new Size(77, 15);
+        lblChartGrowth.Size = new Size(0, 15);
         lblChartGrowth.TabIndex = 0;
-        lblChartGrowth.Text = "+36.8% vs Jul";
         // 
         // lblChartPeak
         // 
@@ -240,9 +473,8 @@ partial class ucDashboard
         lblChartPeak.ForeColor = Color.FromArgb(91, 95, 98);
         lblChartPeak.Location = new Point(0, 0);
         lblChartPeak.Name = "lblChartPeak";
-        lblChartPeak.Size = new Size(196, 15);
+        lblChartPeak.Size = new Size(0, 15);
         lblChartPeak.TabIndex = 1;
-        lblChartPeak.Text = "Peak month: December ($24,860.00)";
         // 
         // chartHeader
         // 
@@ -280,6 +512,15 @@ partial class ucDashboard
         Name = "ucDashboard";
         Size = new Size(1016, 704);
         rootTable.ResumeLayout(false);
+        kpiGrid.ResumeLayout(false);
+        cardMembers.ResumeLayout(false);
+        cardMembers.PerformLayout();
+        cardSubs.ResumeLayout(false);
+        cardSubs.PerformLayout();
+        cardRev.ResumeLayout(false);
+        cardRev.PerformLayout();
+        cardCheckIns.ResumeLayout(false);
+        cardCheckIns.PerformLayout();
         bottomSplit.ResumeLayout(false);
         expiringCard.ResumeLayout(false);
         expiringGridHost.ResumeLayout(false);

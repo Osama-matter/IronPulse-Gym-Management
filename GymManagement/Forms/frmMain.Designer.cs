@@ -121,13 +121,13 @@ partial class frmMain
 
         this.lblUserName.Location = new System.Drawing.Point(6, 10);
         this.lblUserName.Size = new System.Drawing.Size(132, 18);
-        this.lblUserName.Text = "Elena Vance";
+        this.lblUserName.Text = "";
         this.lblUserName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 
         this.lblUserRole.ForeColor = System.Drawing.Color.FromArgb(91, 95, 98);
         this.lblUserRole.Location = new System.Drawing.Point(6, 28);
         this.lblUserRole.Size = new System.Drawing.Size(132, 16);
-        this.lblUserRole.Text = "Gym Manager";
+        this.lblUserRole.Text = "";
         this.lblUserRole.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
 
         this.pnlAvatar.Location = new System.Drawing.Point(146, 10);

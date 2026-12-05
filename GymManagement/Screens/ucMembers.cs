@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Data;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Helpers;
 using GymManagement.Styling;
 
@@ -70,7 +69,9 @@ public partial class ucMembers : UserControl
 
     private void DgvMembers_SelectionChanged(object? sender, EventArgs e)
     {
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         if (dgvMembers.CurrentRow == null || dgvMembers.CurrentRow.Index < 0) return;
+        if (!dgvMembers.Columns.Contains("ID")) return;
         var row = dgvMembers.CurrentRow;
         lblSelectedId.Text = $"Selected: {row.Cells["ID"].Value}";
         txtFullName.Text = row.Cells["Full Name"].Value?.ToString() ?? string.Empty;
@@ -86,12 +87,8 @@ public partial class ucMembers : UserControl
 
     private void ucMembers_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T07] - Load members with sp_GetAllMembers. */
-        _membersTable = SampleData.GetMembers();
-        dgvMembers.DataSource = _membersTable;
-        if (dgvMembers.Columns.Contains("Email")) dgvMembers.Columns["Email"].Visible = false;
-        if (dgvMembers.Columns.Contains("Address")) dgvMembers.Columns["Address"].Visible = false;
     }
 
     private void btnAdd_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T07] - Validate and call sp_AddMember. */ }
@@ -114,6 +111,7 @@ public partial class ucMembers : UserControl
     private void txtSearch_TextChanged(object? s, EventArgs e)
     {
         /* TODO [Owner: أسامة ممدوح] [Task: T07] - Call sp_SearchMembers with txtSearch. */
+        if (_membersTable.Columns.Count == 0) return;
         string q = txtSearch.Text.Trim().Replace("'", "''");
         _membersTable.DefaultView.RowFilter = string.IsNullOrEmpty(q)
             ? string.Empty

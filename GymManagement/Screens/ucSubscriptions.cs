@@ -2,7 +2,6 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Styling;
 
 namespace GymManagement.Screens;
@@ -14,14 +13,6 @@ public partial class ucSubscriptions : UserControl
         InitializeComponent();
         DoubleBuffered = true;
         ApplyTheme();
-
-        cmbMember.SelectedIndex = 0;
-        cmbPlan.SelectedIndex = 0;
-        dtpStartDate.Value = new DateTime(2026, 12, 4);
-
-        cmbPlan.SelectedIndexChanged += (_, _) => UpdateAutoPreview();
-        dtpStartDate.ValueChanged += (_, _) => UpdateAutoPreview();
-        UpdateAutoPreview();
 
         btnNew.Click += btnNew_Click;
         btnRenew.Click += btnRenew_Click;
@@ -55,25 +46,10 @@ public partial class ucSubscriptions : UserControl
         GridHelper.Style(dgvSubscriptions, "Status");
     }
 
-    private void UpdateAutoPreview()
-    {
-        (int days, decimal price) = cmbPlan.SelectedIndex switch
-        {
-            0 => (365, 380.00m),
-            1 => (90, 105.00m),
-            2 => (30, 39.00m),
-            3 => (30, 149.00m),
-            _ => (30, 39.00m)
-        };
-        txtEndDate.Text = dtpStartDate.Value.AddDays(days).ToString("yyyy-MM-dd");
-        txtPrice.Text = $"${price:0.00}";
-    }
-
     private void ucSubscriptions_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T11] - Load subscriptions with sp_GetAllSubscriptions. */
-        dgvSubscriptions.DataSource = SampleData.GetSubscriptions();
     }
 
     private void btnNew_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T11] - Create subscription via sp_CreateSubscription. */ }

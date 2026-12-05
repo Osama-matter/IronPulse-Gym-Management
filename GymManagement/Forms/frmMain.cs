@@ -21,7 +21,7 @@ public partial class frmMain : Form
         DoubleBuffered = true;
         ApplyTheme();
 
-        if (LicenseManager.UsageMode != LicenseUsageMode.Designtime)
+        if (!DesignMode && LicenseManager.UsageMode != LicenseUsageMode.Designtime)
         {
             NavigateTo("Dashboard", () => new ucDashboard());
         }
@@ -65,7 +65,7 @@ public partial class frmMain : Form
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
             using var brush = new SolidBrush(AppTheme.Colors.DarkNavy);
             e.Graphics.FillEllipse(brush, 0, 0, 35, 35);
-            TextRenderer.DrawText(e.Graphics, "EV", AppTheme.Fonts.LabelMd,
+            TextRenderer.DrawText(e.Graphics, "", AppTheme.Fonts.LabelMd,
                 new Rectangle(0, 0, 36, 36), AppTheme.Colors.OnDarkNavy,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
         };
@@ -84,11 +84,12 @@ public partial class frmMain : Form
     public void ShowScreen(UserControl screen)
     {
         pnlMain.SuspendLayout();
-        foreach (Control c in pnlMain.Controls)
+        while (pnlMain.Controls.Count > 0)
         {
-            c.Dispose();
+            Control old = pnlMain.Controls[0];
+            pnlMain.Controls.RemoveAt(0);
+            old.Dispose();
         }
-        pnlMain.Controls.Clear();
         screen.Dock = DockStyle.Fill;
         pnlMain.Controls.Add(screen);
         pnlMain.ResumeLayout();

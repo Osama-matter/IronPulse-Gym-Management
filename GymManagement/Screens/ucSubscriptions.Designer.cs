@@ -239,7 +239,7 @@ partial class ucSubscriptions
         cmbMember.Dock = DockStyle.Fill;
         cmbMember.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbMember.FlatStyle = FlatStyle.Flat;
-        cmbMember.Items.AddRange(new object[] { "Jordan Alvarez (MEM-1042)", "Priya Nair (MEM-1043)", "Marcus Chen (MEM-1044)", "Sofia Morales (MEM-1045)" });
+        // cmbMember items populated at runtime
         cmbMember.Location = new Point(8, 4);
         cmbMember.Name = "cmbMember";
         cmbMember.Size = new Size(168, 23);
@@ -285,7 +285,7 @@ partial class ucSubscriptions
         cmbPlan.Dock = DockStyle.Fill;
         cmbPlan.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbPlan.FlatStyle = FlatStyle.Flat;
-        cmbPlan.Items.AddRange(new object[] { "Annual Pro (365d)", "Quarterly Fit (90d)", "Monthly Basic (30d)", "VIP Personal (30d)" });
+        // cmbPlan items populated at runtime
         cmbPlan.Location = new Point(8, 4);
         cmbPlan.Name = "cmbPlan";
         cmbPlan.Size = new Size(162, 23);

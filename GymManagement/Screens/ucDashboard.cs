@@ -1,10 +1,8 @@
 using System;
 using System.ComponentModel;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Styling;
 
 namespace GymManagement.Screens;
@@ -21,15 +19,15 @@ public partial class ucDashboard : UserControl
 
     private void ApplyTheme()
     {
-        ConfigureStatCard(cardMembers, "Total Members", "482", "+18 this mo", BadgeVariant.Success, "lblTotalMembers");
-        ConfigureStatCard(cardSubs, "Active Subscriptions", "419", "14 expiring", BadgeVariant.Warning, "lblActiveSubs");
-        ConfigureStatCard(cardRev, "Monthly Revenue", "$24,860", "+12.4%", BadgeVariant.Success, "lblMonthlyRev");
-        ConfigureStatCard(cardCheckIns, "Today's Check-Ins", "128", "42 in gym", BadgeVariant.Primary, "lblTodayCheckIns");
+        lblMembersTitle.Font = AppTheme.Fonts.LabelMd;
+        lblSubsTitle.Font = AppTheme.Fonts.LabelMd;
+        lblRevTitle.Font = AppTheme.Fonts.LabelMd;
+        lblCheckInsTitle.Font = AppTheme.Fonts.LabelMd;
 
-        lblTotalMembers = cardMembers.ValueLabel;
-        lblActiveSubs = cardSubs.ValueLabel;
-        lblMonthlyRev = cardRev.ValueLabel;
-        lblTodayCheckIns = cardCheckIns.ValueLabel;
+        lblTotalMembers.Font = AppTheme.Fonts.DisplayLg;
+        lblActiveSubs.Font = AppTheme.Fonts.DisplayLg;
+        lblMonthlyRev.Font = AppTheme.Fonts.DisplayLg;
+        lblTodayCheckIns.Font = AppTheme.Fonts.DisplayLg;
 
         lblExpiringTitle.Font = AppTheme.Fonts.TitleMd;
         lblExpiringSub.Font = AppTheme.Fonts.BodySm;
@@ -42,15 +40,18 @@ public partial class ucDashboard : UserControl
         GridHelper.EnableDoubleBuffering(chtMonthlyRevenue);
         chtMonthlyRevenue.Resize += (_, _) => chtMonthlyRevenue.Invalidate();
         chtMonthlyRevenue.Paint += PaintRevenueChart;
+
+        KeepBadgeRightAligned(cardMembers, bdgMembers);
+        KeepBadgeRightAligned(cardSubs, bdgSubs);
+        KeepBadgeRightAligned(cardRev, bdgRev);
+        KeepBadgeRightAligned(cardCheckIns, bdgCheckIns);
     }
 
-    private static void ConfigureStatCard(StatCard card, string title, string value, string badgeText, BadgeVariant variant, string valueName)
+    private static void KeepBadgeRightAligned(RoundedCard card, StatusBadge badge)
     {
-        card.TitleLabel.Text = title;
-        card.ValueLabel.Name = valueName;
-        card.ValueLabel.Text = value;
-        card.TrendBadge.Text = badgeText;
-        card.TrendBadge.Variant = variant;
+        void Align() => badge.Location = new Point(Math.Max(16, card.Width - badge.Width - 16), Math.Max(16, card.Height - badge.Height - 18));
+        card.Resize += (_, _) => Align();
+        Align();
     }
 
     private static void PaintRevenueChart(object? sender, PaintEventArgs e)
@@ -58,56 +59,23 @@ public partial class ucDashboard : UserControl
         if (sender is not Panel canvas || canvas.Width < 60 || canvas.Height < 80) return;
 
         var g = e.Graphics;
-        g.SmoothingMode = SmoothingMode.AntiAlias;
         g.Clear(AppTheme.Colors.Surface);
 
-        var series = SampleData.GetMonthlyRevenueSeries();
-        int count = series.Count;
-        if (count == 0) return;
-
-        int topPad = 28;
         int bottomPad = 32;
-        int chartH = canvas.Height - topPad - bottomPad;
         int baselineY = canvas.Height - bottomPad;
-
         using var axisPen = new Pen(AppTheme.Colors.Border, 1f);
         g.DrawLine(axisPen, 0, baselineY, canvas.Width, baselineY);
 
-        decimal maxVal = 26m;
-        int gap = 14;
-        int barWidth = Math.Max(20, (canvas.Width - gap * (count + 1)) / count);
-
-        for (int i = 0; i < count; i++)
-        {
-            var item = series[i];
-            int x = gap + i * (barWidth + gap);
-            int barH = Math.Max(12, (int)(chartH * (double)(item.Amount / maxVal)));
-            int y = baselineY - barH;
-
-            Color barColor = item.IsPeak ? AppTheme.Colors.AccentOrange : AppTheme.Colors.DarkNavy;
-            var barRect = new Rectangle(x, y, barWidth, barH);
-            using var path = AppTheme.CreateRoundedPath(barRect, AppTheme.Radius.Sm);
-            using var brush = new SolidBrush(barColor);
-            g.FillPath(brush, path);
-
-            TextRenderer.DrawText(
-                g, item.Label, AppTheme.Fonts.MonoSm,
-                new Rectangle(x - 6, y - 20, barWidth + 12, 18),
-                item.IsPeak ? AppTheme.Colors.Text : AppTheme.Colors.MutedText,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.Bottom | TextFormatFlags.NoPadding);
-
-            TextRenderer.DrawText(
-                g, item.Month, AppTheme.Fonts.LabelSm,
-                new Rectangle(x - 4, baselineY + 6, barWidth + 8, 18),
-                item.IsPeak ? AppTheme.Colors.Text : AppTheme.Colors.MutedText,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.Top | TextFormatFlags.NoPadding);
-        }
+        TextRenderer.DrawText(
+            g, "No revenue data", AppTheme.Fonts.BodySm,
+            new Rectangle(0, 0, canvas.Width, baselineY),
+            AppTheme.Colors.MutedText,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding);
     }
 
     private void ucDashboard_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T17] - Call dashboard SPs and bind cards, expiring table, and chart. */
-        dgvExpiringSubs.DataSource = SampleData.GetExpiringSubscriptions();
     }
 }

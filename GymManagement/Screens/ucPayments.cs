@@ -2,7 +2,6 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Helpers;
 using GymManagement.Styling;
 
@@ -16,9 +15,7 @@ public partial class ucPayments : UserControl
         DoubleBuffered = true;
         ApplyTheme();
 
-        cmbSubscription.SelectedIndex = 0;
-
-        numAmount.ValueChanged += (_, _) => btnPay.Text = $"Pay ${numAmount.Value:0.00}";
+        numAmount.ValueChanged += (_, _) => btnPay.Text = numAmount.Value > 0 ? $"Pay ${numAmount.Value:0.00}" : "Pay";
         rdoCash.CheckedChanged += (_, _) => UpdatePaymentMethodCards();
         rdoCard.CheckedChanged += (_, _) => UpdatePaymentMethodCards();
         cardCash.Click += (_, _) => rdoCash.Checked = true;
@@ -69,9 +66,8 @@ public partial class ucPayments : UserControl
 
     private void ucPayments_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T13] - Load payment history with sp_GetPayments. */
-        dgvPayments.DataSource = SampleData.GetPayments();
     }
 
     private void btnPay_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T13] - Record payment via sp_RecordPayment. */ }

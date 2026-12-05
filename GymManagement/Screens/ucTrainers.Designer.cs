@@ -478,7 +478,7 @@ partial class ucTrainers
         numHourlyRate.Name = "numHourlyRate";
         numHourlyRate.Size = new Size(156, 19);
         numHourlyRate.TabIndex = 0;
-        numHourlyRate.Value = new decimal(new int[] { 65, 0, 0, 0 });
+        numHourlyRate.Value = new decimal(new int[] { 0, 0, 0, 0 });
         // 
         // lblRate
         // 
@@ -625,7 +625,7 @@ partial class ucTrainers
         lblSelectedId.Name = "lblSelectedId";
         lblSelectedId.Size = new Size(97, 15);
         lblSelectedId.TabIndex = 0;
-        lblSelectedId.Text = "Selected: TRN-01";
+        lblSelectedId.Text = "";
         // 
         // lblFormTitle
         // 

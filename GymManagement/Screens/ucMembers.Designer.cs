@@ -205,7 +205,7 @@ partial class ucMembers
         lblCount.Name = "lblCount";
         lblCount.Size = new Size(549, 24);
         lblCount.TabIndex = 1;
-        lblCount.Text = "Showing 6 of 482 members • Click a row to populate the editor";
+        lblCount.Text = "";
         lblCount.TextAlign = ContentAlignment.BottomLeft;
         // 
         // searchHeader
@@ -693,7 +693,7 @@ partial class ucMembers
         lblSelectedId.Name = "lblSelectedId";
         lblSelectedId.Size = new Size(114, 15);
         lblSelectedId.TabIndex = 0;
-        lblSelectedId.Text = "Selected: MEM-1042";
+        lblSelectedId.Text = "";
         // 
         // lblFormTitle
         // 

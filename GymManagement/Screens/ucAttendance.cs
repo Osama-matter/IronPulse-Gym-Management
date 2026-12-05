@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Drawing;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Helpers;
 using GymManagement.Styling;
 
@@ -46,9 +45,8 @@ public partial class ucAttendance : UserControl
 
     private void ucAttendance_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T15] - Load today's attendance with sp_GetTodayAttendance. */
-        dgvTodayAttendance.DataSource = SampleData.GetTodayAttendance();
     }
 
     private void btnCheckIn_Click(object? s, EventArgs e)

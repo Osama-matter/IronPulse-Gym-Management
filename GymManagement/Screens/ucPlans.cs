@@ -3,7 +3,6 @@ using System.ComponentModel;
 using System.Data;
 using System.Windows.Forms;
 using GymManagement.Controls;
-using GymManagement.Data;
 using GymManagement.Helpers;
 using GymManagement.Styling;
 
@@ -64,7 +63,9 @@ public partial class ucPlans : UserControl
 
     private void DgvPlans_SelectionChanged(object? sender, EventArgs e)
     {
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         if (dgvPlans.CurrentRow == null || dgvPlans.CurrentRow.Index < 0) return;
+        if (!dgvPlans.Columns.Contains("Plan ID")) return;
         var row = dgvPlans.CurrentRow;
         lblSelectedId.Text = $"Selected: {row.Cells["Plan ID"].Value}";
         txtPlanName.Text = row.Cells["Plan Name"].Value?.ToString() ?? string.Empty;
@@ -82,13 +83,8 @@ public partial class ucPlans : UserControl
 
     private void ucPlans_Load(object? s, EventArgs e)
     {
-        if (LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
+        if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         /* TODO [Owner: أسامة ممدوح] [Task: T09] - Load plans with sp_GetAllPlans. */
-        _plansTable = SampleData.GetPlans();
-        dgvPlans.DataSource = _plansTable;
-        if (dgvPlans.Columns.Contains("Days")) dgvPlans.Columns["Days"].Visible = false;
-        if (dgvPlans.Columns.Contains("NumericPrice")) dgvPlans.Columns["NumericPrice"].Visible = false;
-        if (dgvPlans.Columns.Contains("Description")) dgvPlans.Columns["Description"].Visible = false;
     }
 
     private void btnAdd_Click(object? s, EventArgs e) { /* TODO [Owner: أسامة ممدوح] [Task: T09] - Validate and call sp_AddPlan. */ }
@@ -109,6 +105,7 @@ public partial class ucPlans : UserControl
 
     private void txtSearch_TextChanged(object? s, EventArgs e)
     {
+        if (_plansTable.Columns.Count == 0) return;
         string q = txtSearch.Text.Trim().Replace("'", "''");
         _plansTable.DefaultView.RowFilter = string.IsNullOrEmpty(q)
             ? string.Empty

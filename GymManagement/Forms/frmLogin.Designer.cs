@@ -268,7 +268,6 @@ partial class frmLogin
         this.txtUsername.Dock = System.Windows.Forms.DockStyle.Fill;
         this.txtUsername.Name = "txtUsername";
         this.txtUsername.PlaceholderText = "Enter staff username";
-        this.txtUsername.Text = "elena.vance";
 
         this.lblPass.AutoSize = true;
         this.lblPass.ForeColor = System.Drawing.Color.FromArgb(25, 28, 31);
@@ -289,7 +288,6 @@ partial class frmLogin
         this.txtPassword.Dock = System.Windows.Forms.DockStyle.Fill;
         this.txtPassword.Name = "txtPassword";
         this.txtPassword.PlaceholderText = "Enter password";
-        this.txtPassword.Text = "password1234";
         this.txtPassword.UseSystemPasswordChar = true;
 
         this.btnTogglePassword.BackColor = System.Drawing.Color.White;
@@ -329,7 +327,7 @@ partial class frmLogin
         this.lblStatus.ForeColor = System.Drawing.Color.FromArgb(0, 33, 9);
         this.lblStatus.Location = new System.Drawing.Point(36, 11);
         this.lblStatus.Name = "lblStatus";
-        this.lblStatus.Text = "Database connected (SQL Server LocalDB)";
+        this.lblStatus.Text = "";
 
         this.btnLogin.Location = new System.Drawing.Point(24, 322);
         this.btnLogin.Name = "btnLogin";
