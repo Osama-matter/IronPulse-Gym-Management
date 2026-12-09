@@ -178,9 +178,11 @@ partial class ucTrainers
         // 
         // dgvTrainers
         // 
+        dgvTrainers.ColumnHeadersHeight = 29;
         dgvTrainers.Dock = DockStyle.Fill;
         dgvTrainers.Location = new Point(1, 1);
         dgvTrainers.Name = "dgvTrainers";
+        dgvTrainers.RowHeadersWidth = 51;
         dgvTrainers.Size = new Size(547, 602);
         dgvTrainers.TabIndex = 0;
         // 
@@ -218,7 +220,7 @@ partial class ucTrainers
         txtSearch.Location = new Point(32, 6);
         txtSearch.Name = "txtSearch";
         txtSearch.PlaceholderText = "Search by trainer name or specialty...";
-        txtSearch.Size = new Size(505, 16);
+        txtSearch.Size = new Size(505, 20);
         txtSearch.TabIndex = 0;
         // 
         // picSearch
@@ -327,7 +329,7 @@ partial class ucTrainers
         cmbSpecialty.Items.AddRange(new object[] { "Strength & Conditioning", "HIIT & Cardio", "Mobility & Yoga", "Olympic Lifting" });
         cmbSpecialty.Location = new Point(8, 4);
         cmbSpecialty.Name = "cmbSpecialty";
-        cmbSpecialty.Size = new Size(371, 23);
+        cmbSpecialty.Size = new Size(371, 28);
         cmbSpecialty.TabIndex = 0;
         // 
         // lblSpecialty
@@ -371,7 +373,7 @@ partial class ucTrainers
         txtEmail.Dock = DockStyle.Fill;
         txtEmail.Location = new Point(12, 6);
         txtEmail.Name = "txtEmail";
-        txtEmail.Size = new Size(363, 16);
+        txtEmail.Size = new Size(363, 20);
         txtEmail.TabIndex = 0;
         // 
         // lblEmail
@@ -430,7 +432,7 @@ partial class ucTrainers
         txtPhone.Dock = DockStyle.Fill;
         txtPhone.Location = new Point(12, 6);
         txtPhone.Name = "txtPhone";
-        txtPhone.Size = new Size(155, 16);
+        txtPhone.Size = new Size(155, 20);
         txtPhone.TabIndex = 0;
         // 
         // lblPhone
@@ -476,9 +478,8 @@ partial class ucTrainers
         numHourlyRate.Location = new Point(12, 6);
         numHourlyRate.Maximum = new decimal(new int[] { 5000, 0, 0, 0 });
         numHourlyRate.Name = "numHourlyRate";
-        numHourlyRate.Size = new Size(156, 19);
+        numHourlyRate.Size = new Size(156, 23);
         numHourlyRate.TabIndex = 0;
-        numHourlyRate.Value = new decimal(new int[] { 0, 0, 0, 0 });
         // 
         // lblRate
         // 
@@ -521,7 +522,7 @@ partial class ucTrainers
         txtFullName.Dock = DockStyle.Fill;
         txtFullName.Location = new Point(12, 6);
         txtFullName.Name = "txtFullName";
-        txtFullName.Size = new Size(363, 16);
+        txtFullName.Size = new Size(363, 20);
         txtFullName.TabIndex = 0;
         // 
         // lblFullName
@@ -623,16 +624,15 @@ partial class ucTrainers
         lblSelectedId.ForeColor = Color.FromArgb(91, 95, 98);
         lblSelectedId.Location = new Point(0, 22);
         lblSelectedId.Name = "lblSelectedId";
-        lblSelectedId.Size = new Size(97, 15);
+        lblSelectedId.Size = new Size(0, 20);
         lblSelectedId.TabIndex = 0;
-        lblSelectedId.Text = "";
         // 
         // lblFormTitle
         // 
         lblFormTitle.AutoSize = true;
         lblFormTitle.Location = new Point(0, 0);
         lblFormTitle.Name = "lblFormTitle";
-        lblFormTitle.Size = new Size(81, 15);
+        lblFormTitle.Size = new Size(104, 20);
         lblFormTitle.TabIndex = 1;
         lblFormTitle.Text = "Trainer Details";
         // 

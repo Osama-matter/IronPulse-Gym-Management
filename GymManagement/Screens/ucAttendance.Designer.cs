@@ -108,9 +108,8 @@ partial class ucAttendance
         lblSubInfo.ForeColor = Color.FromArgb(0, 33, 9);
         lblSubInfo.Location = new Point(52, 34);
         lblSubInfo.Name = "lblSubInfo";
-        lblSubInfo.Size = new Size(262, 15);
+        lblSubInfo.Size = new Size(0, 20);
         lblSubInfo.TabIndex = 0;
-        lblSubInfo.Text = "";
         // 
         // lblCheckInMessage
         // 
@@ -118,9 +117,8 @@ partial class ucAttendance
         lblCheckInMessage.ForeColor = Color.FromArgb(0, 33, 9);
         lblCheckInMessage.Location = new Point(52, 10);
         lblCheckInMessage.Name = "lblCheckInMessage";
-        lblCheckInMessage.Size = new Size(307, 15);
+        lblCheckInMessage.Size = new Size(0, 20);
         lblCheckInMessage.TabIndex = 1;
-        lblCheckInMessage.Text = "";
         // 
         // picVerified
         // 
@@ -179,9 +177,8 @@ partial class ucAttendance
         txtMemberId.Location = new Point(16, 10);
         txtMemberId.Name = "txtMemberId";
         txtMemberId.PlaceholderText = "MEM-XXXX";
-        txtMemberId.Size = new Size(438, 16);
+        txtMemberId.Size = new Size(438, 20);
         txtMemberId.TabIndex = 0;
-        txtMemberId.Text = "";
         // 
         // lblMemberId
         // 
@@ -224,8 +221,13 @@ partial class ucAttendance
         // btnCheckOut
         // 
         btnCheckOut.Dock = DockStyle.Fill;
+        btnCheckOut.FlatStyle = FlatStyle.Flat;
+        btnCheckOut.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
+        btnCheckOut.IconKind = null;
+        btnCheckOut.Location = new Point(253, 24);
         btnCheckOut.Margin = new Padding(6, 0, 0, 0);
         btnCheckOut.Name = "btnCheckOut";
+        btnCheckOut.Outlined = false;
         btnCheckOut.Size = new Size(229, 58);
         btnCheckOut.TabIndex = 1;
         btnCheckOut.Text = "Check-Out";
@@ -269,9 +271,11 @@ partial class ucAttendance
         // 
         // dgvTodayAttendance
         // 
+        dgvTodayAttendance.ColumnHeadersHeight = 29;
         dgvTodayAttendance.Dock = DockStyle.Fill;
         dgvTodayAttendance.Location = new Point(1, 1);
         dgvTodayAttendance.Name = "dgvTodayAttendance";
+        dgvTodayAttendance.RowHeadersWidth = 51;
         dgvTodayAttendance.Size = new Size(982, 404);
         dgvTodayAttendance.TabIndex = 0;
         // 
@@ -291,16 +295,15 @@ partial class ucAttendance
         lblLogSub.ForeColor = Color.FromArgb(91, 95, 98);
         lblLogSub.Location = new Point(0, 22);
         lblLogSub.Name = "lblLogSub";
-        lblLogSub.Size = new Size(305, 15);
+        lblLogSub.Size = new Size(0, 20);
         lblLogSub.TabIndex = 0;
-        lblLogSub.Text = "";
         // 
         // lblLogTitle
         // 
         lblLogTitle.AutoSize = true;
         lblLogTitle.Location = new Point(0, 0);
         lblLogTitle.Name = "lblLogTitle";
-        lblLogTitle.Size = new Size(203, 15);
+        lblLogTitle.Size = new Size(167, 20);
         lblLogTitle.TabIndex = 1;
         lblLogTitle.Text = "Today's Attendance Log";
         // 

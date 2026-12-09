@@ -6,7 +6,7 @@ namespace GymManagement.Data;
 public static class Db
 {
     private const string ConnStr =
-        "Data Source=localhost;Initial Catalog=GymDB;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
+        "Data Source=localhost;Initial Catalog=GymManagement;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;";
 
     public static SqlConnection Create() => new SqlConnection(ConnStr);
 
