@@ -35,7 +35,6 @@ partial class frmLogin
 
     public System.Windows.Forms.TextBox txtUsername = null!;
     public System.Windows.Forms.TextBox txtPassword = null!;
-    public System.Windows.Forms.CheckBox chkRemember = null!;
     public System.Windows.Forms.Label lblStatus = null!;
     public GymManagement.Controls.PrimaryButton btnLogin = null!;
 
@@ -76,7 +75,6 @@ partial class frmLogin
         this.boxPassword = new GymManagement.Controls.RoundedCard();
         this.txtPassword = new System.Windows.Forms.TextBox();
         this.btnTogglePassword = new System.Windows.Forms.Button();
-        this.chkRemember = new System.Windows.Forms.CheckBox();
         this.lnkForgot = new System.Windows.Forms.LinkLabel();
         this.statusCard = new GymManagement.Controls.RoundedCard();
         this.picStatus = new System.Windows.Forms.PictureBox();
@@ -229,7 +227,6 @@ partial class frmLogin
         this.pnlForm.Controls.Add(this.btnLogin);
         this.pnlForm.Controls.Add(this.statusCard);
         this.pnlForm.Controls.Add(this.lnkForgot);
-        this.pnlForm.Controls.Add(this.chkRemember);
         this.pnlForm.Controls.Add(this.boxPassword);
         this.pnlForm.Controls.Add(this.lblPass);
         this.pnlForm.Controls.Add(this.boxUsername);
@@ -260,8 +257,8 @@ partial class frmLogin
         this.boxUsername.Controls.Add(this.txtUsername);
         this.boxUsername.CornerRadius = 8;
         this.boxUsername.Location = new System.Drawing.Point(24, 116);
-        this.boxUsername.Padding = new System.Windows.Forms.Padding(12, 8, 12, 6);
-        this.boxUsername.Size = new System.Drawing.Size(390, 38);
+        this.boxUsername.Padding = new System.Windows.Forms.Padding(12, 4, 12, 4);
+        this.boxUsername.Size = new System.Drawing.Size(390, 44);
 
         this.txtUsername.BackColor = System.Drawing.Color.White;
         this.txtUsername.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -280,8 +277,8 @@ partial class frmLogin
         this.boxPassword.Controls.Add(this.btnTogglePassword);
         this.boxPassword.CornerRadius = 8;
         this.boxPassword.Location = new System.Drawing.Point(24, 188);
-        this.boxPassword.Padding = new System.Windows.Forms.Padding(12, 8, 12, 6);
-        this.boxPassword.Size = new System.Drawing.Size(390, 38);
+        this.boxPassword.Padding = new System.Windows.Forms.Padding(12, 4, 12, 4);
+        this.boxPassword.Size = new System.Drawing.Size(390, 44);
 
         this.txtPassword.BackColor = System.Drawing.Color.White;
         this.txtPassword.BorderStyle = System.Windows.Forms.BorderStyle.None;
@@ -298,13 +295,6 @@ partial class frmLogin
         this.btnTogglePassword.Size = new System.Drawing.Size(30, 24);
         this.btnTogglePassword.TabStop = false;
 
-        this.chkRemember.AutoSize = true;
-        this.chkRemember.Checked = true;
-        this.chkRemember.CheckState = System.Windows.Forms.CheckState.Checked;
-        this.chkRemember.Location = new System.Drawing.Point(24, 236);
-        this.chkRemember.Name = "chkRemember";
-        this.chkRemember.Text = "Remember username";
-
         this.lnkForgot.AutoSize = true;
         this.lnkForgot.LinkBehavior = System.Windows.Forms.LinkBehavior.HoverUnderline;
         this.lnkForgot.Location = new System.Drawing.Point(312, 238);
@@ -318,6 +308,7 @@ partial class frmLogin
         this.statusCard.Location = new System.Drawing.Point(24, 270);
         this.statusCard.Padding = new System.Windows.Forms.Padding(12, 0, 12, 0);
         this.statusCard.Size = new System.Drawing.Size(390, 38);
+        this.statusCard.Visible = false;
 
         this.picStatus.Location = new System.Drawing.Point(12, 10);
         this.picStatus.Size = new System.Drawing.Size(18, 18);
@@ -340,6 +331,8 @@ partial class frmLogin
         this.ClientSize = new System.Drawing.Size(1200, 720);
         this.Controls.Add(this.outerTable);
         this.MinimumSize = new System.Drawing.Size(920, 600);
+        this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         this.Name = "frmLogin";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         this.Text = "IronPulse Gym Management — Sign In";

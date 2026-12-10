@@ -32,11 +32,13 @@ public partial class frmLogin : Form
         lblPass.Font = AppTheme.Fonts.LabelMd;
         txtUsername.Font = AppTheme.Fonts.BodyMd;
         txtPassword.Font = AppTheme.Fonts.BodyMd;
-        chkRemember.Font = AppTheme.Fonts.BodySm;
         lnkForgot.Font = AppTheme.Fonts.LabelSm;
         lnkForgot.LinkColor = AppTheme.Colors.Primary;
         lnkForgot.ActiveLinkColor = AppTheme.Colors.AccentOrange;
         lblStatus.Font = AppTheme.Fonts.BodySm;
+        AppTheme.StyleInput(txtUsername);
+        AppTheme.StyleInput(txtPassword);
+        AppTheme.StylePrimaryButton(btnLogin);
 
         picLogo.Image = AppIcons.Get(AppIconKind.FitnessCenter, AppTheme.Colors.OnAccentOrange, 22);
         picHighlight1.Image = AppIcons.Get(AppIconKind.VerifiedUser, AppTheme.Colors.AccentOrange, 16);
@@ -60,7 +62,19 @@ public partial class frmLogin : Form
 
     private void frmLogin_Load(object? s, EventArgs e)
     {
+        statusCard.Visible = !string.IsNullOrWhiteSpace(lblStatus.Text);
         /* TODO [Owner: أسامة أحمد] [Task: T04] - Prepare login screen and initial state. */
+    }
+
+    private void ShowLoginStatus(string message, bool success)
+    {
+        lblStatus.Text = message;
+        statusCard.CardBackColor = success ? AppTheme.Colors.SuccessContainer : AppTheme.Colors.DangerContainer;
+        statusCard.BorderColor = success ? AppTheme.Colors.Success : AppTheme.Colors.Danger;
+        lblStatus.ForeColor = success ? AppTheme.Colors.OnSuccessContainer : AppTheme.Colors.OnDangerContainer;
+        picStatus.Image = AppIcons.Get(AppIconKind.CheckCircle, lblStatus.ForeColor, 18);
+        picStatus.Visible = success;
+        statusCard.Visible = !string.IsNullOrWhiteSpace(message);
     }
 
     private void btnLogin_Click(object? s, EventArgs e)

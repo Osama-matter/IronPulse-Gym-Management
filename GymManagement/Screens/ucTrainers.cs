@@ -64,7 +64,18 @@ public partial class ucTrainers : UserControl
         BindFocusBorder(txtEmail, boxEmail);
         BindFocusBorder(cmbSpecialty, boxSpecialty);
 
+        foreach (Control input in new Control[]
+        {
+            txtSearch, txtFullName, txtPhone, numHourlyRate, txtEmail, cmbSpecialty
+        }) AppTheme.StyleInput(input);
+
         GridHelper.Style(dgvTrainers, "Status");
+        AppTheme.StyleCard(leftCard);
+        AppTheme.StyleCard(rightCard);
+        AppTheme.StylePrimaryButton(btnAdd);
+        AppTheme.StyleSecondaryButton(btnUpdate);
+        AppTheme.StyleSecondaryButton(btnClear);
+        AppTheme.StyleDangerButton(btnDelete);
     }
 
     private static void BindFocusBorder(Control input, RoundedCard box)
@@ -101,6 +112,10 @@ public partial class ucTrainers : UserControl
         RenameColumn(nameof(Trainer.FullName), "Full Name");
         RenameColumn(nameof(Trainer.HourlyRate), "Hourly Rate");
         RenameColumn(nameof(Trainer.IsAvailable), "Available");
+        if (dgvTrainers.Columns.Contains(nameof(Trainer.HourlyRate)))
+            dgvTrainers.Columns[nameof(Trainer.HourlyRate)].DefaultCellStyle.Format = "N2 'EGP'";
+        if (dgvTrainers.Columns.Contains(nameof(Trainer.HourlyRate)))
+            dgvTrainers.Columns[nameof(Trainer.HourlyRate)].DefaultCellStyle.Format = "N2 'EGP'";
     }
 
     private void HideColumn(string name)

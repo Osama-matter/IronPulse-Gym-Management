@@ -33,8 +33,9 @@ public partial class ucAttendance : UserControl
 
     private void ApplyTheme()
     {
-        lblMemberId.Font = AppTheme.Fonts.TitleMd;
-        txtMemberId.Font = new Font(AppTheme.Fonts.MonoMd.FontFamily, 26f, FontStyle.Bold, GraphicsUnit.Pixel);
+        lblMemberId.Font = AppTheme.Fonts.HeadlineMd;
+        AppTheme.StyleInput(txtMemberId);
+        txtMemberId.Font = AppTheme.Fonts.HeadlineLg;
         btnCheckIn.IconKind = AppIconKind.Login;
         btnCheckIn.Font = AppTheme.Fonts.LabelLg;
         btnCheckOut.IconKind = AppIconKind.Logout;
@@ -51,6 +52,10 @@ public partial class ucAttendance : UserControl
         txtMemberId.Leave += (_, _) => idBox.BorderColor = AppTheme.Colors.DarkNavy;
 
         GridHelper.Style(dgvTodayAttendance, "Status");
+        AppTheme.StylePrimaryButton(btnCheckIn);
+        AppTheme.StyleSecondaryButton(btnCheckOut);
+        AppTheme.StyleCard(terminalCard);
+        AppTheme.StyleCard(logCard);
     }
 
     private void LoadToday()
@@ -75,7 +80,9 @@ public partial class ucAttendance : UserControl
 
         feedbackCard.CardBackColor = success ? AppTheme.Colors.SuccessContainer : AppTheme.Colors.DangerContainer;
         feedbackCard.BorderColor = success ? AppTheme.Colors.Success : AppTheme.Colors.Danger;
-        picVerified.Image = AppIcons.Get(success ? AppIconKind.Verified : AppIconKind.Visibility, text, 22);
+        feedbackCard.Visible = true;
+        picVerified.Image = AppIcons.Get(AppIconKind.Verified, text, 22);
+        picVerified.Visible = success;
 
         lblCheckInMessage.ForeColor = text;
         lblSubInfo.ForeColor = text;
@@ -89,6 +96,7 @@ public partial class ucAttendance : UserControl
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
         lblCheckInMessage.Text = "Enter a member ID and press Check-In or Check-Out.";
+        feedbackCard.Visible = false;
         LoadToday();
     }
 

@@ -52,7 +52,18 @@ public partial class ucPlans : UserControl
         BindFocusBorder(numPrice, boxPrice);
         BindFocusBorder(txtDescription, boxDescription);
 
+        foreach (Control input in new Control[]
+        {
+            txtSearch, txtPlanName, numDurationDays, numPrice, txtDescription
+        }) AppTheme.StyleInput(input);
+
         GridHelper.Style(dgvPlans, "Status");
+        AppTheme.StyleCard(leftCard);
+        AppTheme.StyleCard(rightCard);
+        AppTheme.StylePrimaryButton(btnAdd);
+        AppTheme.StyleSecondaryButton(btnUpdate);
+        AppTheme.StyleSecondaryButton(btnClear);
+        AppTheme.StyleDangerButton(btnDelete);
     }
 
     private static void BindFocusBorder(Control input, RoundedCard box)

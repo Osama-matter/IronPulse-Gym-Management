@@ -194,7 +194,7 @@ partial class ucTrainers
         searchHeader.Location = new Point(16, 16);
         searchHeader.Name = "searchHeader";
         searchHeader.Padding = new Padding(0, 0, 0, 12);
-        searchHeader.Size = new Size(549, 68);
+        searchHeader.Size = new Size(549, 76);
         searchHeader.TabIndex = 1;
         // 
         // searchBox
@@ -208,8 +208,8 @@ partial class ucTrainers
         searchBox.Dock = DockStyle.Fill;
         searchBox.Location = new Point(0, 20);
         searchBox.Name = "searchBox";
-        searchBox.Padding = new Padding(8, 6, 12, 6);
-        searchBox.Size = new Size(549, 36);
+        searchBox.Padding = new Padding(8, 4, 12, 4);
+        searchBox.Size = new Size(549, 44);
         searchBox.TabIndex = 0;
         // 
         // txtSearch
@@ -303,7 +303,7 @@ partial class ucTrainers
         pSpecialty.Location = new Point(0, 200);
         pSpecialty.Name = "pSpecialty";
         pSpecialty.Padding = new Padding(0, 0, 0, 8);
-        pSpecialty.Size = new Size(387, 62);
+        pSpecialty.Size = new Size(387, 72);
         pSpecialty.TabIndex = 1;
         // 
         // boxSpecialty
@@ -317,7 +317,7 @@ partial class ucTrainers
         boxSpecialty.Location = new Point(0, 20);
         boxSpecialty.Name = "boxSpecialty";
         boxSpecialty.Padding = new Padding(8, 4, 8, 4);
-        boxSpecialty.Size = new Size(387, 34);
+        boxSpecialty.Size = new Size(387, 44);
         boxSpecialty.TabIndex = 0;
         // 
         // cmbSpecialty
@@ -349,7 +349,7 @@ partial class ucTrainers
         pEmail.Location = new Point(0, 138);
         pEmail.Name = "pEmail";
         pEmail.Padding = new Padding(0, 0, 0, 8);
-        pEmail.Size = new Size(387, 62);
+        pEmail.Size = new Size(387, 72);
         pEmail.TabIndex = 2;
         // 
         // boxEmail
@@ -362,8 +362,8 @@ partial class ucTrainers
         boxEmail.Dock = DockStyle.Fill;
         boxEmail.Location = new Point(0, 20);
         boxEmail.Name = "boxEmail";
-        boxEmail.Padding = new Padding(12, 6, 12, 6);
-        boxEmail.Size = new Size(387, 34);
+        boxEmail.Padding = new Padding(12, 4, 12, 4);
+        boxEmail.Size = new Size(387, 44);
         boxEmail.TabIndex = 0;
         // 
         // txtEmail
@@ -397,7 +397,7 @@ partial class ucTrainers
         rowPhoneRate.Name = "rowPhoneRate";
         rowPhoneRate.RowCount = 1;
         rowPhoneRate.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rowPhoneRate.Size = new Size(387, 64);
+        rowPhoneRate.Size = new Size(387, 78);
         rowPhoneRate.TabIndex = 3;
         // 
         // pPhone
@@ -408,7 +408,7 @@ partial class ucTrainers
         pPhone.Location = new Point(3, 3);
         pPhone.Name = "pPhone";
         pPhone.Padding = new Padding(0, 0, 8, 8);
-        pPhone.Size = new Size(187, 58);
+        pPhone.Size = new Size(187, 72);
         pPhone.TabIndex = 0;
         // 
         // boxPhone
@@ -421,8 +421,8 @@ partial class ucTrainers
         boxPhone.Dock = DockStyle.Fill;
         boxPhone.Location = new Point(0, 20);
         boxPhone.Name = "boxPhone";
-        boxPhone.Padding = new Padding(12, 6, 12, 6);
-        boxPhone.Size = new Size(179, 30);
+        boxPhone.Padding = new Padding(12, 4, 12, 4);
+        boxPhone.Size = new Size(179, 44);
         boxPhone.TabIndex = 0;
         // 
         // txtPhone
@@ -452,7 +452,7 @@ partial class ucTrainers
         pRate.Location = new Point(196, 3);
         pRate.Name = "pRate";
         pRate.Padding = new Padding(8, 0, 0, 8);
-        pRate.Size = new Size(188, 58);
+        pRate.Size = new Size(188, 72);
         pRate.TabIndex = 1;
         // 
         // boxRate
@@ -465,8 +465,8 @@ partial class ucTrainers
         boxRate.Dock = DockStyle.Fill;
         boxRate.Location = new Point(8, 20);
         boxRate.Name = "boxRate";
-        boxRate.Padding = new Padding(12, 6, 12, 6);
-        boxRate.Size = new Size(180, 30);
+        boxRate.Padding = new Padding(12, 4, 12, 4);
+        boxRate.Size = new Size(180, 44);
         boxRate.TabIndex = 0;
         // 
         // numHourlyRate
@@ -488,7 +488,7 @@ partial class ucTrainers
         lblRate.Name = "lblRate";
         lblRate.Size = new Size(180, 20);
         lblRate.TabIndex = 1;
-        lblRate.Text = "Hourly Rate ($)";
+        lblRate.Text = "Hourly Rate (EGP)";
         // 
         // pFullName
         // 
@@ -498,7 +498,7 @@ partial class ucTrainers
         pFullName.Location = new Point(0, 12);
         pFullName.Name = "pFullName";
         pFullName.Padding = new Padding(0, 0, 0, 8);
-        pFullName.Size = new Size(387, 62);
+        pFullName.Size = new Size(387, 72);
         pFullName.TabIndex = 4;
         // 
         // boxFullName
@@ -511,8 +511,8 @@ partial class ucTrainers
         boxFullName.Dock = DockStyle.Fill;
         boxFullName.Location = new Point(0, 20);
         boxFullName.Name = "boxFullName";
-        boxFullName.Padding = new Padding(12, 6, 12, 6);
-        boxFullName.Size = new Size(387, 34);
+        boxFullName.Padding = new Padding(12, 4, 12, 4);
+        boxFullName.Size = new Size(387, 44);
         boxFullName.TabIndex = 0;
         // 
         // txtFullName
@@ -649,6 +649,8 @@ partial class ucTrainers
         // 
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(splitTable);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucTrainers";
         Size = new Size(1016, 704);
         splitTable.ResumeLayout(false);

@@ -25,7 +25,7 @@ partial class ucSubscriptions
     private System.Windows.Forms.Panel pPrice = null!;
     private System.Windows.Forms.Label lblPrice = null!;
     private GymManagement.Controls.RoundedCard boxPrice = null!;
-    private System.Windows.Forms.FlowLayoutPanel footerFlow = null!;
+    private System.Windows.Forms.TableLayoutPanel footerFlow = null!;
     private System.Windows.Forms.Panel spacer = null!;
     private GymManagement.Controls.RoundedCard bottomCard = null!;
     private System.Windows.Forms.Panel gridHeader = null!;
@@ -36,10 +36,10 @@ partial class ucSubscriptions
     public System.Windows.Forms.ComboBox cmbMember = null!;
     public System.Windows.Forms.ComboBox cmbPlan = null!;
     public System.Windows.Forms.DateTimePicker dtpStartDate = null!;
-    public System.Windows.Forms.TextBox txtEndDate = null!;
-    public System.Windows.Forms.TextBox txtPrice = null!;
+    public System.Windows.Forms.Label txtEndDate = null!;
+    public System.Windows.Forms.Label txtPrice = null!;
     public GymManagement.Controls.PrimaryButton btnNew = null!;
-    public GymManagement.Controls.SuccessButton btnRenew = null!;
+    public GymManagement.Controls.SecondaryButton btnRenew = null!;
     public GymManagement.Controls.DangerButton btnCancel = null!;
     public System.Windows.Forms.DataGridView dgvSubscriptions = null!;
 
@@ -56,9 +56,9 @@ partial class ucSubscriptions
     {
         topCard = new GymManagement.Controls.RoundedCard();
         grpSubscriptionForm = new Panel();
-        footerFlow = new FlowLayoutPanel();
+        footerFlow = new TableLayoutPanel();
         btnNew = new GymManagement.Controls.PrimaryButton();
-        btnRenew = new GymManagement.Controls.SuccessButton();
+        btnRenew = new GymManagement.Controls.SecondaryButton();
         btnCancel = new GymManagement.Controls.DangerButton();
         fieldsRow = new TableLayoutPanel();
         pMember = new Panel();
@@ -75,11 +75,11 @@ partial class ucSubscriptions
         lblStartDate = new Label();
         pEndDate = new Panel();
         boxEndDate = new GymManagement.Controls.RoundedCard();
-        txtEndDate = new TextBox();
+        txtEndDate = new Label();
         lblEndDate = new Label();
         pPrice = new Panel();
         boxPrice = new GymManagement.Controls.RoundedCard();
-        txtPrice = new TextBox();
+        txtPrice = new Label();
         lblPrice = new Label();
         formHeader = new Panel();
         lblFormTitle = new Label();
@@ -139,50 +139,60 @@ partial class ucSubscriptions
         // 
         // footerFlow
         // 
-        footerFlow.Controls.Add(btnNew);
-        footerFlow.Controls.Add(btnRenew);
-        footerFlow.Controls.Add(btnCancel);
+        footerFlow.ColumnCount = 4;
+        footerFlow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 156F));
+        footerFlow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+        footerFlow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        footerFlow.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 164F));
+        footerFlow.Controls.Add(btnNew, 0, 0);
+        footerFlow.Controls.Add(btnRenew, 1, 0);
+        footerFlow.Controls.Add(btnCancel, 3, 0);
         footerFlow.Dock = DockStyle.Bottom;
         footerFlow.Location = new Point(0, 126);
         footerFlow.Name = "footerFlow";
-        footerFlow.Padding = new Padding(0, 8, 0, 0);
+        footerFlow.Padding = new Padding(0, 4, 0, 0);
+        footerFlow.RowCount = 1;
+        footerFlow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
         footerFlow.Size = new Size(984, 46);
         footerFlow.TabIndex = 0;
-        footerFlow.WrapContents = false;
         // 
         // btnNew
         // 
+        btnNew.Dock = DockStyle.Fill;
         btnNew.FlatStyle = FlatStyle.Flat;
         btnNew.Font = new Font("Segoe UI", 13F, FontStyle.Bold, GraphicsUnit.Pixel);
         btnNew.IconKind = null;
-        btnNew.Location = new Point(0, 8);
+        btnNew.Location = new Point(0, 4);
         btnNew.Margin = new Padding(0, 0, 8, 0);
         btnNew.Name = "btnNew";
-        btnNew.Size = new Size(156, 36);
+        btnNew.Size = new Size(148, 42);
         btnNew.TabIndex = 0;
         btnNew.Text = "New Subscription";
         // 
         // btnRenew
         // 
+        btnRenew.Dock = DockStyle.Fill;
         btnRenew.FlatStyle = FlatStyle.Flat;
         btnRenew.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
         btnRenew.IconKind = null;
-        btnRenew.Location = new Point(164, 8);
+        btnRenew.Location = new Point(156, 4);
         btnRenew.Margin = new Padding(0, 0, 8, 0);
         btnRenew.Name = "btnRenew";
-        btnRenew.Size = new Size(110, 36);
+        btnRenew.Outlined = false;
+        btnRenew.Size = new Size(102, 42);
         btnRenew.TabIndex = 1;
         btnRenew.Text = "Renew";
         // 
         // btnCancel
         // 
+        btnCancel.Dock = DockStyle.Fill;
         btnCancel.FlatStyle = FlatStyle.Flat;
         btnCancel.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Pixel);
         btnCancel.IconKind = null;
-        btnCancel.Location = new Point(282, 8);
+        btnCancel.Location = new Point(820, 4);
         btnCancel.Margin = new Padding(0);
         btnCancel.Name = "btnCancel";
-        btnCancel.Size = new Size(164, 36);
+        btnCancel.Size = new Size(164, 42);
         btnCancel.TabIndex = 2;
         btnCancel.Text = "Cancel Subscription";
         // 
@@ -205,7 +215,7 @@ partial class ucSubscriptions
         fieldsRow.Padding = new Padding(0, 12, 0, 8);
         fieldsRow.RowCount = 1;
         fieldsRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        fieldsRow.Size = new Size(984, 76);
+        fieldsRow.Size = new Size(984, 90);
         fieldsRow.TabIndex = 1;
         // 
         // pMember
@@ -216,7 +226,7 @@ partial class ucSubscriptions
         pMember.Location = new Point(3, 15);
         pMember.Name = "pMember";
         pMember.Padding = new Padding(0, 0, 6, 0);
-        pMember.Size = new Size(190, 50);
+        pMember.Size = new Size(190, 64);
         pMember.TabIndex = 0;
         // 
         // boxMember
@@ -230,7 +240,7 @@ partial class ucSubscriptions
         boxMember.Location = new Point(0, 20);
         boxMember.Name = "boxMember";
         boxMember.Padding = new Padding(8, 4, 8, 4);
-        boxMember.Size = new Size(184, 30);
+        boxMember.Size = new Size(184, 44);
         boxMember.TabIndex = 0;
         // 
         // cmbMember
@@ -239,7 +249,6 @@ partial class ucSubscriptions
         cmbMember.Dock = DockStyle.Fill;
         cmbMember.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbMember.FlatStyle = FlatStyle.Flat;
-        // cmbMember items populated at runtime
         cmbMember.Location = new Point(8, 4);
         cmbMember.Name = "cmbMember";
         cmbMember.Size = new Size(168, 23);
@@ -262,7 +271,7 @@ partial class ucSubscriptions
         pPlan.Location = new Point(199, 15);
         pPlan.Name = "pPlan";
         pPlan.Padding = new Padding(6, 0, 6, 0);
-        pPlan.Size = new Size(190, 50);
+        pPlan.Size = new Size(190, 64);
         pPlan.TabIndex = 1;
         // 
         // boxPlan
@@ -276,7 +285,7 @@ partial class ucSubscriptions
         boxPlan.Location = new Point(6, 20);
         boxPlan.Name = "boxPlan";
         boxPlan.Padding = new Padding(8, 4, 8, 4);
-        boxPlan.Size = new Size(178, 30);
+        boxPlan.Size = new Size(178, 44);
         boxPlan.TabIndex = 0;
         // 
         // cmbPlan
@@ -285,7 +294,6 @@ partial class ucSubscriptions
         cmbPlan.Dock = DockStyle.Fill;
         cmbPlan.DropDownStyle = ComboBoxStyle.DropDownList;
         cmbPlan.FlatStyle = FlatStyle.Flat;
-        // cmbPlan items populated at runtime
         cmbPlan.Location = new Point(8, 4);
         cmbPlan.Name = "cmbPlan";
         cmbPlan.Size = new Size(162, 23);
@@ -308,7 +316,7 @@ partial class ucSubscriptions
         pStartDate.Location = new Point(395, 15);
         pStartDate.Name = "pStartDate";
         pStartDate.Padding = new Padding(6, 0, 6, 0);
-        pStartDate.Size = new Size(190, 50);
+        pStartDate.Size = new Size(190, 64);
         pStartDate.TabIndex = 2;
         // 
         // boxStartDate
@@ -322,7 +330,7 @@ partial class ucSubscriptions
         boxStartDate.Location = new Point(6, 20);
         boxStartDate.Name = "boxStartDate";
         boxStartDate.Padding = new Padding(8, 4, 8, 4);
-        boxStartDate.Size = new Size(178, 30);
+        boxStartDate.Size = new Size(178, 44);
         boxStartDate.TabIndex = 0;
         // 
         // dtpStartDate
@@ -351,33 +359,32 @@ partial class ucSubscriptions
         pEndDate.Location = new Point(591, 15);
         pEndDate.Name = "pEndDate";
         pEndDate.Padding = new Padding(6, 0, 6, 0);
-        pEndDate.Size = new Size(190, 50);
+        pEndDate.Size = new Size(190, 64);
         pEndDate.TabIndex = 3;
         // 
         // boxEndDate
         // 
         boxEndDate.BackColor = Color.Transparent;
-        boxEndDate.BorderColor = Color.FromArgb(224, 227, 230);
-        boxEndDate.CardBackColor = Color.FromArgb(239, 241, 245);
+        boxEndDate.BorderColor = Color.FromArgb(217, 222, 229);
+        boxEndDate.CardBackColor = Color.White;
         boxEndDate.Controls.Add(txtEndDate);
         boxEndDate.CornerRadius = 8;
         boxEndDate.Dock = DockStyle.Fill;
         boxEndDate.Location = new Point(6, 20);
         boxEndDate.Name = "boxEndDate";
-        boxEndDate.Padding = new Padding(12, 6, 12, 6);
-        boxEndDate.Size = new Size(178, 30);
+        boxEndDate.Padding = new Padding(12, 4, 12, 4);
+        boxEndDate.Size = new Size(178, 44);
         boxEndDate.TabIndex = 0;
         // 
         // txtEndDate
         // 
-        txtEndDate.BackColor = Color.FromArgb(239, 241, 245);
-        txtEndDate.BorderStyle = BorderStyle.None;
+        txtEndDate.BackColor = Color.Transparent;
         txtEndDate.Dock = DockStyle.Fill;
-        txtEndDate.Location = new Point(12, 6);
+        txtEndDate.Location = new Point(12, 4);
         txtEndDate.Name = "txtEndDate";
-        txtEndDate.ReadOnly = true;
-        txtEndDate.Size = new Size(154, 16);
+        txtEndDate.Size = new Size(154, 36);
         txtEndDate.TabIndex = 0;
+        txtEndDate.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // lblEndDate
         // 
@@ -387,7 +394,7 @@ partial class ucSubscriptions
         lblEndDate.Name = "lblEndDate";
         lblEndDate.Size = new Size(178, 20);
         lblEndDate.TabIndex = 1;
-        lblEndDate.Text = "Auto End Date";
+        lblEndDate.Text = "End Date";
         // 
         // pPrice
         // 
@@ -397,33 +404,32 @@ partial class ucSubscriptions
         pPrice.Location = new Point(787, 15);
         pPrice.Name = "pPrice";
         pPrice.Padding = new Padding(6, 0, 0, 0);
-        pPrice.Size = new Size(194, 50);
+        pPrice.Size = new Size(194, 64);
         pPrice.TabIndex = 4;
         // 
         // boxPrice
         // 
         boxPrice.BackColor = Color.Transparent;
-        boxPrice.BorderColor = Color.FromArgb(224, 227, 230);
-        boxPrice.CardBackColor = Color.FromArgb(239, 241, 245);
+        boxPrice.BorderColor = Color.FromArgb(217, 222, 229);
+        boxPrice.CardBackColor = Color.White;
         boxPrice.Controls.Add(txtPrice);
         boxPrice.CornerRadius = 8;
         boxPrice.Dock = DockStyle.Fill;
         boxPrice.Location = new Point(6, 20);
         boxPrice.Name = "boxPrice";
-        boxPrice.Padding = new Padding(12, 6, 12, 6);
-        boxPrice.Size = new Size(188, 30);
+        boxPrice.Padding = new Padding(12, 4, 12, 4);
+        boxPrice.Size = new Size(188, 44);
         boxPrice.TabIndex = 0;
         // 
         // txtPrice
         // 
-        txtPrice.BackColor = Color.FromArgb(239, 241, 245);
-        txtPrice.BorderStyle = BorderStyle.None;
+        txtPrice.BackColor = Color.Transparent;
         txtPrice.Dock = DockStyle.Fill;
-        txtPrice.Location = new Point(12, 6);
+        txtPrice.Location = new Point(12, 4);
         txtPrice.Name = "txtPrice";
-        txtPrice.ReadOnly = true;
-        txtPrice.Size = new Size(164, 16);
+        txtPrice.Size = new Size(164, 36);
         txtPrice.TabIndex = 0;
+        txtPrice.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // lblPrice
         // 
@@ -433,7 +439,7 @@ partial class ucSubscriptions
         lblPrice.Name = "lblPrice";
         lblPrice.Size = new Size(188, 20);
         lblPrice.TabIndex = 1;
-        lblPrice.Text = "Auto Price";
+        lblPrice.Text = "Price (EGP)";
         // 
         // formHeader
         // 
@@ -528,6 +534,8 @@ partial class ucSubscriptions
         // 
         // ucSubscriptions
         // 
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(bottomCard);
         Controls.Add(spacer);
@@ -546,10 +554,8 @@ partial class ucSubscriptions
         boxStartDate.ResumeLayout(false);
         pEndDate.ResumeLayout(false);
         boxEndDate.ResumeLayout(false);
-        boxEndDate.PerformLayout();
         pPrice.ResumeLayout(false);
         boxPrice.ResumeLayout(false);
-        boxPrice.PerformLayout();
         formHeader.ResumeLayout(false);
         formHeader.PerformLayout();
         bottomCard.ResumeLayout(false);

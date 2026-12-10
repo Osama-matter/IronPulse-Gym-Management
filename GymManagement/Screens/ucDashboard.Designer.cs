@@ -276,7 +276,7 @@ partial class ucDashboard
         lblMonthlyRev.Name = "lblMonthlyRev";
         lblMonthlyRev.Size = new Size(19, 15);
         lblMonthlyRev.TabIndex = 1;
-        lblMonthlyRev.Text = "$0";
+        lblMonthlyRev.Text = "0 EGP";
         // 
         // lblRevTitle
         // 
@@ -494,7 +494,7 @@ partial class ucDashboard
         lblChartSub.Name = "lblChartSub";
         lblChartSub.Size = new Size(119, 15);
         lblChartSub.TabIndex = 0;
-        lblChartSub.Text = "Last 6 months in USD";
+        lblChartSub.Text = "Last 6 months in EGP";
         // 
         // lblChartTitle
         // 
@@ -509,6 +509,8 @@ partial class ucDashboard
         // 
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(rootTable);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucDashboard";
         Size = new Size(1016, 704);
         rootTable.ResumeLayout(false);

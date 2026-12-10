@@ -183,7 +183,7 @@ partial class ucPlans
         searchHeader.Location = new Point(16, 16);
         searchHeader.Name = "searchHeader";
         searchHeader.Padding = new Padding(0, 0, 0, 12);
-        searchHeader.Size = new Size(549, 68);
+        searchHeader.Size = new Size(549, 76);
         searchHeader.TabIndex = 1;
         // 
         // searchBox
@@ -197,8 +197,8 @@ partial class ucPlans
         searchBox.Dock = DockStyle.Fill;
         searchBox.Location = new Point(0, 20);
         searchBox.Name = "searchBox";
-        searchBox.Padding = new Padding(8, 6, 12, 6);
-        searchBox.Size = new Size(549, 36);
+        searchBox.Padding = new Padding(8, 4, 12, 4);
+        searchBox.Size = new Size(549, 44);
         searchBox.TabIndex = 0;
         // 
         // txtSearch
@@ -340,7 +340,7 @@ partial class ucPlans
         rowDaysPrice.Name = "rowDaysPrice";
         rowDaysPrice.RowCount = 1;
         rowDaysPrice.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rowDaysPrice.Size = new Size(387, 64);
+        rowDaysPrice.Size = new Size(387, 78);
         rowDaysPrice.TabIndex = 2;
         // 
         // pDays
@@ -351,7 +351,7 @@ partial class ucPlans
         pDays.Location = new Point(3, 3);
         pDays.Name = "pDays";
         pDays.Padding = new Padding(0, 0, 8, 8);
-        pDays.Size = new Size(187, 58);
+        pDays.Size = new Size(187, 72);
         pDays.TabIndex = 0;
         // 
         // boxDays
@@ -364,8 +364,8 @@ partial class ucPlans
         boxDays.Dock = DockStyle.Fill;
         boxDays.Location = new Point(0, 20);
         boxDays.Name = "boxDays";
-        boxDays.Padding = new Padding(12, 6, 12, 6);
-        boxDays.Size = new Size(179, 30);
+        boxDays.Padding = new Padding(12, 4, 12, 4);
+        boxDays.Size = new Size(179, 44);
         boxDays.TabIndex = 0;
         // 
         // numDurationDays
@@ -398,7 +398,7 @@ partial class ucPlans
         pPrice.Location = new Point(196, 3);
         pPrice.Name = "pPrice";
         pPrice.Padding = new Padding(8, 0, 0, 8);
-        pPrice.Size = new Size(188, 58);
+        pPrice.Size = new Size(188, 72);
         pPrice.TabIndex = 1;
         // 
         // boxPrice
@@ -411,8 +411,8 @@ partial class ucPlans
         boxPrice.Dock = DockStyle.Fill;
         boxPrice.Location = new Point(8, 20);
         boxPrice.Name = "boxPrice";
-        boxPrice.Padding = new Padding(12, 6, 12, 6);
-        boxPrice.Size = new Size(180, 30);
+        boxPrice.Padding = new Padding(12, 4, 12, 4);
+        boxPrice.Size = new Size(180, 44);
         boxPrice.TabIndex = 0;
         // 
         // numPrice
@@ -434,7 +434,7 @@ partial class ucPlans
         lblPrice.Name = "lblPrice";
         lblPrice.Size = new Size(180, 20);
         lblPrice.TabIndex = 1;
-        lblPrice.Text = "Price ($)";
+        lblPrice.Text = "Price (EGP)";
         // 
         // pPlanName
         // 
@@ -444,7 +444,7 @@ partial class ucPlans
         pPlanName.Location = new Point(0, 12);
         pPlanName.Name = "pPlanName";
         pPlanName.Padding = new Padding(0, 0, 0, 8);
-        pPlanName.Size = new Size(387, 62);
+        pPlanName.Size = new Size(387, 72);
         pPlanName.TabIndex = 3;
         // 
         // boxPlanName
@@ -457,8 +457,8 @@ partial class ucPlans
         boxPlanName.Dock = DockStyle.Fill;
         boxPlanName.Location = new Point(0, 20);
         boxPlanName.Name = "boxPlanName";
-        boxPlanName.Padding = new Padding(12, 6, 12, 6);
-        boxPlanName.Size = new Size(387, 34);
+        boxPlanName.Padding = new Padding(12, 4, 12, 4);
+        boxPlanName.Size = new Size(387, 44);
         boxPlanName.TabIndex = 0;
         // 
         // txtPlanName
@@ -595,6 +595,8 @@ partial class ucPlans
         // 
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(splitTable);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucPlans";
         Size = new Size(1016, 704);
         splitTable.ResumeLayout(false);

@@ -25,6 +25,7 @@ partial class frmMain
     private GymManagement.Controls.SidebarButton btnLogout = null!;
     private System.Windows.Forms.Panel topBarDivider = null!;
     private System.Windows.Forms.Label lblPageTitle = null!;
+    private System.Windows.Forms.Label lblPageSubtitle = null!;
     private System.Windows.Forms.Panel userPanel = null!;
     private System.Windows.Forms.Label lblUserName = null!;
     private System.Windows.Forms.Label lblUserRole = null!;
@@ -49,6 +50,7 @@ partial class frmMain
         this.pnlMain = new System.Windows.Forms.Panel();
         this.pnlTopBar = new System.Windows.Forms.Panel();
         this.lblPageTitle = new System.Windows.Forms.Label();
+        this.lblPageSubtitle = new System.Windows.Forms.Label();
         this.userPanel = new System.Windows.Forms.Panel();
         this.lblUserName = new System.Windows.Forms.Label();
         this.lblUserRole = new System.Windows.Forms.Label();
@@ -95,22 +97,29 @@ partial class frmMain
         this.pnlMain.BackColor = System.Drawing.Color.FromArgb(244, 246, 250);
         this.pnlMain.Dock = System.Windows.Forms.DockStyle.Fill;
         this.pnlMain.Name = "pnlMain";
-        this.pnlMain.Padding = new System.Windows.Forms.Padding(20);
+        this.pnlMain.Padding = new System.Windows.Forms.Padding(24);
 
         // pnlTopBar
         this.pnlTopBar.BackColor = System.Drawing.Color.White;
         this.pnlTopBar.Controls.Add(this.lblPageTitle);
+        this.pnlTopBar.Controls.Add(this.lblPageSubtitle);
         this.pnlTopBar.Controls.Add(this.userPanel);
         this.pnlTopBar.Controls.Add(this.topBarDivider);
         this.pnlTopBar.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlTopBar.Name = "pnlTopBar";
-        this.pnlTopBar.Padding = new System.Windows.Forms.Padding(20, 0, 20, 0);
-        this.pnlTopBar.Size = new System.Drawing.Size(1056, 56);
+        this.pnlTopBar.Padding = new System.Windows.Forms.Padding(24, 0, 24, 0);
+        this.pnlTopBar.Size = new System.Drawing.Size(1056, 72);
 
         this.lblPageTitle.AutoSize = true;
         this.lblPageTitle.ForeColor = System.Drawing.Color.FromArgb(25, 28, 31);
-        this.lblPageTitle.Location = new System.Drawing.Point(20, 16);
+        this.lblPageTitle.Location = new System.Drawing.Point(24, 8);
         this.lblPageTitle.Text = "Dashboard";
+
+        this.lblPageSubtitle.AutoSize = true;
+        this.lblPageSubtitle.ForeColor = System.Drawing.Color.FromArgb(91, 95, 98);
+        this.lblPageSubtitle.Location = new System.Drawing.Point(24, 40);
+        this.lblPageSubtitle.Name = "lblPageSubtitle";
+        this.lblPageSubtitle.Text = "Overview of memberships, revenue, and today's visits.";
 
         this.userPanel.BackColor = System.Drawing.Color.White;
         this.userPanel.Controls.Add(this.lblUserName);
@@ -238,6 +247,8 @@ partial class frmMain
         this.Controls.Add(this.rightShell);
         this.Controls.Add(this.pnlSidebar);
         this.MinimumSize = new System.Drawing.Size(1080, 680);
+        this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
         this.Name = "frmMain";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
         this.Text = "IronPulse — Gym Management";

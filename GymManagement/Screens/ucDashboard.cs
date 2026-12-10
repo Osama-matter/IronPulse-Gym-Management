@@ -37,6 +37,8 @@ public partial class ucDashboard : UserControl
         lblChartGrowth.Font = AppTheme.Fonts.LabelSm;
 
         GridHelper.Style(dgvExpiringSubs, "Status");
+        foreach (RoundedCard card in new[] { cardMembers, cardSubs, cardRev, cardCheckIns, expiringCard, chartCard })
+            AppTheme.StyleCard(card);
         GridHelper.EnableDoubleBuffering(chtMonthlyRevenue);
         chtMonthlyRevenue.Resize += (_, _) => chtMonthlyRevenue.Invalidate();
         chtMonthlyRevenue.Paint += PaintRevenueChart;

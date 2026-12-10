@@ -6,5 +6,5 @@ public interface IAttendanceRepository
 {
     DataTable GetToday();
     void CheckIn(int memberId);
-    void CheckOut(int memberId);
+    void CheckOut(int memberId);    
 }

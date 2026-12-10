@@ -74,7 +74,18 @@ public partial class ucMembers : UserControl
         BindFocusBorder(dtpBirthDate, boxBirth);
         BindFocusBorder(txtAddress, boxAddress);
 
+        foreach (Control input in new Control[]
+        {
+            txtSearch, txtFullName, txtPhone, cmbGender, txtEmail, dtpBirthDate, txtAddress
+        }) AppTheme.StyleInput(input);
+
         GridHelper.Style(dgvMembers);
+        AppTheme.StyleCard(leftCard);
+        AppTheme.StyleCard(rightCard);
+        AppTheme.StylePrimaryButton(btnAdd);
+        AppTheme.StyleSecondaryButton(btnUpdate);
+        AppTheme.StyleSecondaryButton(btnClear);
+        AppTheme.StyleDangerButton(btnDelete);
     }
 
     private static void BindFocusBorder(Control input, RoundedCard box)
@@ -133,6 +144,11 @@ public partial class ucMembers : UserControl
     private Gender GetSelectedGender() =>
         cmbGender.SelectedItem is Gender g ? g : Gender.Male;
 
+    private static string GetUserFacingMessage(InvalidOperationException ex) =>
+        ex.Message == "رقم التليفون ده مسجل لعضو تاني"
+            ? "This phone number is already assigned to another member."
+            : ex.Message;
+
     private void DgvMembers_SelectionChanged(object? sender, EventArgs e)
     {
         if (DesignMode || LicenseManager.UsageMode == LicenseUsageMode.Designtime) return;
@@ -174,7 +190,7 @@ public partial class ucMembers : UserControl
         }
         catch (InvalidOperationException ex)
         {
-            MessageBox.Show(ex.Message, "Add Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(GetUserFacingMessage(ex), "Add Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         catch (Exception ex)
         {
@@ -207,7 +223,7 @@ public partial class ucMembers : UserControl
         }
         catch (InvalidOperationException ex)
         {
-            MessageBox.Show(ex.Message, "Update Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(GetUserFacingMessage(ex), "Update Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         catch (Exception ex)
         {
@@ -236,7 +252,7 @@ public partial class ucMembers : UserControl
         }
         catch (InvalidOperationException ex)
         {
-            MessageBox.Show(ex.Message, "Delete Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            MessageBox.Show(GetUserFacingMessage(ex), "Delete Member", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
         catch (Exception ex)
         {

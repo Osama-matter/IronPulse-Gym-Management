@@ -44,7 +44,7 @@ public class ThemedButton : Button
         FlatAppearance.BorderSize = 0;
         Cursor = Cursors.Hand;
         Font = AppTheme.Fonts.LabelMd;
-        Height = 36;
+        Height = 40;
     }
 
     protected override void OnMouseEnter(EventArgs e)
@@ -220,7 +220,7 @@ public class SidebarButton : ThemedButton
 
     public SidebarButton()
     {
-        Height = 38;
+        Height = 40;
         CornerRadius = AppTheme.Radius.Default;
         IconSize = 18;
         UpdateColors();
@@ -240,7 +240,7 @@ public class SidebarButton : ThemedButton
             NormalBackColor = AppTheme.Colors.DarkNavy;
             HoverBackColor = AppTheme.Colors.DarkNavyHover;
             NormalForeColor = AppTheme.Colors.OnDarkNavy;
-            Font = AppTheme.Fonts.BodyMd;
+            Font = AppTheme.Fonts.LabelMd;
         }
     }
 

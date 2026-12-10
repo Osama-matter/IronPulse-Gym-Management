@@ -313,6 +313,8 @@ partial class ucAttendance
         Controls.Add(logCard);
         Controls.Add(spacer);
         Controls.Add(terminalCard);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucAttendance";
         Size = new Size(1016, 704);
         terminalCard.ResumeLayout(false);

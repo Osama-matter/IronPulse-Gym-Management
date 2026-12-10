@@ -19,9 +19,8 @@ partial class ucPayments
     private GymManagement.Controls.RoundedCard boxAmount = null!;
     private System.Windows.Forms.Panel pMethod = null!;
     private System.Windows.Forms.Label lblMethod = null!;
-    private System.Windows.Forms.TableLayoutPanel methodRow = null!;
-    private GymManagement.Controls.RoundedCard cardCash = null!;
-    private GymManagement.Controls.RoundedCard cardCard = null!;
+    private GymManagement.Controls.RoundedCard boxMethod = null!;
+    public System.Windows.Forms.ComboBox cmbPaymentMethod = null!;
     private System.Windows.Forms.Panel footerPanel = null!;
     private System.Windows.Forms.Panel footerDivider = null!;
     private System.Windows.Forms.Panel btnGap = null!;
@@ -34,8 +33,6 @@ partial class ucPayments
     public System.Windows.Forms.Panel grpPaymentForm = null!;
     public System.Windows.Forms.ComboBox cmbSubscription = null!;
     public System.Windows.Forms.NumericUpDown numAmount = null!;
-    public System.Windows.Forms.RadioButton rdoCash = null!;
-    public System.Windows.Forms.RadioButton rdoCard = null!;
     public GymManagement.Controls.PrimaryButton btnPay = null!;
     public GymManagement.Controls.SecondaryButton btnPrintReceipt = null!;
     public System.Windows.Forms.DataGridView dgvPayments = null!;
@@ -56,11 +53,8 @@ partial class ucPayments
         grpPaymentForm = new Panel();
         fieldsPanel = new Panel();
         pMethod = new Panel();
-        methodRow = new TableLayoutPanel();
-        cardCash = new GymManagement.Controls.RoundedCard();
-        rdoCash = new RadioButton();
-        cardCard = new GymManagement.Controls.RoundedCard();
-        rdoCard = new RadioButton();
+        boxMethod = new GymManagement.Controls.RoundedCard();
+        cmbPaymentMethod = new ComboBox();
         lblMethod = new Label();
         pAmount = new Panel();
         boxAmount = new GymManagement.Controls.RoundedCard();
@@ -89,9 +83,7 @@ partial class ucPayments
         grpPaymentForm.SuspendLayout();
         fieldsPanel.SuspendLayout();
         pMethod.SuspendLayout();
-        methodRow.SuspendLayout();
-        cardCash.SuspendLayout();
-        cardCard.SuspendLayout();
+        boxMethod.SuspendLayout();
         pAmount.SuspendLayout();
         boxAmount.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)numAmount).BeginInit();
@@ -162,7 +154,7 @@ partial class ucPayments
         // 
         // pMethod
         // 
-        pMethod.Controls.Add(methodRow);
+        pMethod.Controls.Add(boxMethod);
         pMethod.Controls.Add(lblMethod);
         pMethod.Dock = DockStyle.Top;
         pMethod.Location = new Point(0, 136);
@@ -171,70 +163,28 @@ partial class ucPayments
         pMethod.Size = new Size(315, 72);
         pMethod.TabIndex = 0;
         // 
-        // methodRow
+        // boxMethod
         // 
-        methodRow.ColumnCount = 2;
-        methodRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-        methodRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-        methodRow.Controls.Add(cardCash, 0, 0);
-        methodRow.Controls.Add(cardCard, 1, 0);
-        methodRow.Dock = DockStyle.Fill;
-        methodRow.Location = new Point(0, 26);
-        methodRow.Name = "methodRow";
-        methodRow.RowCount = 1;
-        methodRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        methodRow.Size = new Size(315, 46);
-        methodRow.TabIndex = 0;
+        boxMethod.BackColor = Color.Transparent;
+        boxMethod.BorderColor = Color.FromArgb(196, 199, 202);
+        boxMethod.CardBackColor = Color.White;
+        boxMethod.Controls.Add(cmbPaymentMethod);
+        boxMethod.CornerRadius = 8;
+        boxMethod.Dock = DockStyle.Fill;
+        boxMethod.Location = new Point(0, 26);
+        boxMethod.Name = "boxMethod";
+        boxMethod.Padding = new Padding(8, 4, 8, 4);
+        boxMethod.Size = new Size(315, 46);
+        boxMethod.TabIndex = 0;
         // 
-        // cardCash
+        // cmbPaymentMethod
         // 
-        cardCash.BackColor = Color.Transparent;
-        cardCash.BorderColor = Color.FromArgb(196, 199, 202);
-        cardCash.CardBackColor = Color.White;
-        cardCash.Controls.Add(rdoCash);
-        cardCash.CornerRadius = 8;
-        cardCash.Dock = DockStyle.Fill;
-        cardCash.Location = new Point(0, 0);
-        cardCash.Margin = new Padding(0, 0, 4, 0);
-        cardCash.Name = "cardCash";
-        cardCash.Padding = new Padding(12, 0, 12, 0);
-        cardCash.Size = new Size(153, 46);
-        cardCash.TabIndex = 0;
-        // 
-        // rdoCash
-        // 
-        rdoCash.Dock = DockStyle.Fill;
-        rdoCash.Location = new Point(12, 0);
-        rdoCash.Name = "rdoCash";
-        rdoCash.Size = new Size(129, 46);
-        rdoCash.TabIndex = 0;
-        rdoCash.Text = "Cash";
-        // 
-        // cardCard
-        // 
-        cardCard.BackColor = Color.Transparent;
-        cardCard.BorderColor = Color.FromArgb(255, 122, 26);
-        cardCard.CardBackColor = Color.FromArgb(255, 237, 229);
-        cardCard.Controls.Add(rdoCard);
-        cardCard.CornerRadius = 8;
-        cardCard.Dock = DockStyle.Fill;
-        cardCard.Location = new Point(161, 0);
-        cardCard.Margin = new Padding(4, 0, 0, 0);
-        cardCard.Name = "cardCard";
-        cardCard.Padding = new Padding(12, 0, 12, 0);
-        cardCard.Size = new Size(154, 46);
-        cardCard.TabIndex = 1;
-        // 
-        // rdoCard
-        // 
-        rdoCard.Checked = true;
-        rdoCard.Dock = DockStyle.Fill;
-        rdoCard.Location = new Point(12, 0);
-        rdoCard.Name = "rdoCard";
-        rdoCard.Size = new Size(130, 46);
-        rdoCard.TabIndex = 0;
-        rdoCard.TabStop = true;
-        rdoCard.Text = "Card";
+        cmbPaymentMethod.BackColor = Color.White;
+        cmbPaymentMethod.Dock = DockStyle.Fill;
+        cmbPaymentMethod.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbPaymentMethod.FlatStyle = FlatStyle.Flat;
+        cmbPaymentMethod.Name = "cmbPaymentMethod";
+        cmbPaymentMethod.TabIndex = 0;
         // 
         // lblMethod
         // 
@@ -289,7 +239,7 @@ partial class ucPayments
         lblAmount.Name = "lblAmount";
         lblAmount.Size = new Size(315, 20);
         lblAmount.TabIndex = 1;
-        lblAmount.Text = "Amount ($)";
+        lblAmount.Text = "Amount (EGP)";
         // 
         // pSub
         // 
@@ -490,6 +440,8 @@ partial class ucPayments
         // 
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(splitTable);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucPayments";
         Size = new Size(1016, 704);
         splitTable.ResumeLayout(false);
@@ -497,9 +449,7 @@ partial class ucPayments
         grpPaymentForm.ResumeLayout(false);
         fieldsPanel.ResumeLayout(false);
         pMethod.ResumeLayout(false);
-        methodRow.ResumeLayout(false);
-        cardCash.ResumeLayout(false);
-        cardCard.ResumeLayout(false);
+        boxMethod.ResumeLayout(false);
         pAmount.ResumeLayout(false);
         boxAmount.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)numAmount).EndInit();

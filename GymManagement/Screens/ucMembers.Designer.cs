@@ -146,10 +146,10 @@ partial class ucMembers
         // 
         splitTable.BackColor = Color.FromArgb(244, 246, 250);
         splitTable.ColumnCount = 2;
-        splitTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
         splitTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 42F));
-        splitTable.Controls.Add(leftCard, 0, 0);
-        splitTable.Controls.Add(rightCard, 1, 0);
+        splitTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 58F));
+        splitTable.Controls.Add(rightCard, 0, 0);
+        splitTable.Controls.Add(leftCard, 1, 0);
         splitTable.Dock = DockStyle.Fill;
         splitTable.Location = new Point(0, 0);
         splitTable.Name = "splitTable";
@@ -169,10 +169,10 @@ partial class ucMembers
         leftCard.CornerRadius = 12;
         leftCard.Dock = DockStyle.Fill;
         leftCard.Location = new Point(0, 0);
-        leftCard.Margin = new Padding(0, 0, 8, 0);
+        leftCard.Margin = new Padding(8, 0, 0, 0);
         leftCard.Name = "leftCard";
         leftCard.Padding = new Padding(16);
-        leftCard.Size = new Size(581, 704);
+        leftCard.Size = new Size(419, 704);
         leftCard.TabIndex = 0;
         // 
         // gridHost
@@ -215,7 +215,7 @@ partial class ucMembers
         searchHeader.Location = new Point(16, 16);
         searchHeader.Name = "searchHeader";
         searchHeader.Padding = new Padding(0, 0, 0, 12);
-        searchHeader.Size = new Size(549, 68);
+        searchHeader.Size = new Size(549, 76);
         searchHeader.TabIndex = 2;
         // 
         // searchBox
@@ -229,8 +229,8 @@ partial class ucMembers
         searchBox.Dock = DockStyle.Fill;
         searchBox.Location = new Point(0, 20);
         searchBox.Name = "searchBox";
-        searchBox.Padding = new Padding(8, 6, 12, 6);
-        searchBox.Size = new Size(549, 36);
+        searchBox.Padding = new Padding(8, 4, 12, 4);
+        searchBox.Size = new Size(549, 44);
         searchBox.TabIndex = 0;
         // 
         // txtSearch
@@ -271,11 +271,11 @@ partial class ucMembers
         rightCard.Controls.Add(grpMemberForm);
         rightCard.CornerRadius = 12;
         rightCard.Dock = DockStyle.Fill;
-        rightCard.Location = new Point(597, 0);
-        rightCard.Margin = new Padding(8, 0, 0, 0);
+        rightCard.Location = new Point(0, 0);
+        rightCard.Margin = new Padding(0, 0, 8, 0);
         rightCard.Name = "rightCard";
         rightCard.Padding = new Padding(16);
-        rightCard.Size = new Size(419, 704);
+        rightCard.Size = new Size(581, 704);
         rightCard.TabIndex = 1;
         // 
         // grpMemberForm
@@ -361,7 +361,7 @@ partial class ucMembers
         rowEmailBirth.Name = "rowEmailBirth";
         rowEmailBirth.RowCount = 1;
         rowEmailBirth.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rowEmailBirth.Size = new Size(387, 64);
+        rowEmailBirth.Size = new Size(387, 78);
         rowEmailBirth.TabIndex = 1;
         // 
         // pEmail
@@ -372,7 +372,7 @@ partial class ucMembers
         pEmail.Location = new Point(3, 3);
         pEmail.Name = "pEmail";
         pEmail.Padding = new Padding(0, 0, 8, 8);
-        pEmail.Size = new Size(187, 58);
+        pEmail.Size = new Size(187, 72);
         pEmail.TabIndex = 0;
         // 
         // boxEmail
@@ -385,8 +385,8 @@ partial class ucMembers
         boxEmail.Dock = DockStyle.Fill;
         boxEmail.Location = new Point(0, 20);
         boxEmail.Name = "boxEmail";
-        boxEmail.Padding = new Padding(12, 6, 12, 6);
-        boxEmail.Size = new Size(179, 30);
+        boxEmail.Padding = new Padding(12, 4, 12, 4);
+        boxEmail.Size = new Size(179, 44);
         boxEmail.TabIndex = 0;
         // 
         // txtEmail
@@ -416,7 +416,7 @@ partial class ucMembers
         pBirth.Location = new Point(196, 3);
         pBirth.Name = "pBirth";
         pBirth.Padding = new Padding(8, 0, 0, 8);
-        pBirth.Size = new Size(188, 58);
+        pBirth.Size = new Size(188, 72);
         pBirth.TabIndex = 1;
         // 
         // boxBirth
@@ -430,7 +430,7 @@ partial class ucMembers
         boxBirth.Location = new Point(8, 20);
         boxBirth.Name = "boxBirth";
         boxBirth.Padding = new Padding(8, 4, 8, 4);
-        boxBirth.Size = new Size(180, 30);
+        boxBirth.Size = new Size(180, 44);
         boxBirth.TabIndex = 0;
         // 
         // dtpBirthDate
@@ -463,7 +463,7 @@ partial class ucMembers
         rowPhoneGender.Name = "rowPhoneGender";
         rowPhoneGender.RowCount = 1;
         rowPhoneGender.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-        rowPhoneGender.Size = new Size(387, 64);
+        rowPhoneGender.Size = new Size(387, 78);
         rowPhoneGender.TabIndex = 2;
         // 
         // pPhone
@@ -474,7 +474,7 @@ partial class ucMembers
         pPhone.Location = new Point(3, 3);
         pPhone.Name = "pPhone";
         pPhone.Padding = new Padding(0, 0, 8, 8);
-        pPhone.Size = new Size(187, 58);
+        pPhone.Size = new Size(187, 72);
         pPhone.TabIndex = 0;
         // 
         // boxPhone
@@ -487,8 +487,8 @@ partial class ucMembers
         boxPhone.Dock = DockStyle.Fill;
         boxPhone.Location = new Point(0, 20);
         boxPhone.Name = "boxPhone";
-        boxPhone.Padding = new Padding(12, 6, 12, 6);
-        boxPhone.Size = new Size(179, 30);
+        boxPhone.Padding = new Padding(12, 4, 12, 4);
+        boxPhone.Size = new Size(179, 44);
         boxPhone.TabIndex = 0;
         // 
         // txtPhone
@@ -518,7 +518,7 @@ partial class ucMembers
         pGender.Location = new Point(196, 3);
         pGender.Name = "pGender";
         pGender.Padding = new Padding(8, 0, 0, 8);
-        pGender.Size = new Size(188, 58);
+        pGender.Size = new Size(188, 72);
         pGender.TabIndex = 1;
         // 
         // boxGender
@@ -532,7 +532,7 @@ partial class ucMembers
         boxGender.Location = new Point(8, 20);
         boxGender.Name = "boxGender";
         boxGender.Padding = new Padding(8, 4, 8, 4);
-        boxGender.Size = new Size(180, 30);
+        boxGender.Size = new Size(180, 44);
         boxGender.TabIndex = 0;
         // 
         // cmbGender
@@ -564,7 +564,7 @@ partial class ucMembers
         pFullName.Location = new Point(0, 12);
         pFullName.Name = "pFullName";
         pFullName.Padding = new Padding(0, 0, 0, 8);
-        pFullName.Size = new Size(387, 62);
+        pFullName.Size = new Size(387, 72);
         pFullName.TabIndex = 3;
         // 
         // boxFullName
@@ -577,8 +577,8 @@ partial class ucMembers
         boxFullName.Dock = DockStyle.Fill;
         boxFullName.Location = new Point(0, 20);
         boxFullName.Name = "boxFullName";
-        boxFullName.Padding = new Padding(12, 6, 12, 6);
-        boxFullName.Size = new Size(387, 34);
+        boxFullName.Padding = new Padding(12, 4, 12, 4);
+        boxFullName.Size = new Size(387, 44);
         boxFullName.TabIndex = 0;
         // 
         // txtFullName
@@ -716,6 +716,8 @@ partial class ucMembers
         // 
         BackColor = Color.FromArgb(244, 246, 250);
         Controls.Add(splitTable);
+        AutoScaleDimensions = new SizeF(96F, 96F);
+        AutoScaleMode = AutoScaleMode.Dpi;
         Name = "ucMembers";
         Size = new Size(1016, 704);
         splitTable.ResumeLayout(false);
